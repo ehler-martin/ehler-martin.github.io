@@ -98,6 +98,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .figure-caption-text{font:italic 21px/1.2 var(--serif)}
 .curve-source{font:500 13px/1.5 var(--sans)}
 .plate-caption p{max-width:72ch;margin-top:5px;font:14px/1.5 var(--sans)}
+.plate-caption .moment-comparison{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-top:8px;padding-top:7px;border-top:1px solid #cdd4c6;font-variant-numeric:tabular-nums}
+.moment-comparison span{white-space:nowrap}
 .home-secondary{padding:clamp(24px,2.5vw,38px) 0}
 .archive-link{margin-top:14px;text-align:right}
 .mini-link{font:600 13px/1.4 var(--sans);text-decoration:none;color:var(--accent);white-space:nowrap;display:inline-flex;gap:9px;align-items:center}

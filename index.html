@@ -49,7 +49,7 @@
       </section>
     </div>
     <figure class="home-plate" id="geometry">
-      <div class="figure-top">
+      <div class="figure-top" id="sampling-curves">
         <span class="figure-title">
           <span class="curves-heading">Sampling curves</span>
           <span class="geometry-heading" inert>Optimal configurations</span>
@@ -91,6 +91,11 @@
           <div class="caption-heading"><span class="figure-caption-text" id="curve-title-2">Tennis-ball curve</span>
             <a class="curve-source" href="https://doi.org/10.1017/fms.2023.106">Ehler &amp; Gröchenig (2023)</a></div>
           <p id="design-note-2">At <i>a</i><sub>2</sub> ≈ 0.7778, arc-length averages along the curve equal spherical averages for every polynomial of degree at most two.</p>
+          <p class="moment-comparison" hidden>
+            <strong>Mean of <i>z</i>²</strong>
+            <span>Curve ≈ <output for="curve-parameter" aria-live="off" class="curve-moment"></output></span>
+            <span>Sphere = ⅓</span>
+          </p>
           <noscript><p><a href="assets/sphere-k3.png">View the spherical 3-design at <i>a</i>₃ ≈ 0.7660</a></p></noscript>
         </div>
         <div data-caption="3" inert>
