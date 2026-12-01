@@ -98,8 +98,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .figure-caption-text{font:italic 21px/1.2 var(--serif)}
 .curve-source{font:500 13px/1.5 var(--sans)}
 .plate-caption p{max-width:72ch;margin-top:5px;font:14px/1.5 var(--sans)}
-.plate-caption .moment-comparison{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin-top:8px;padding-top:7px;border-top:1px solid #cdd4c6;font-variant-numeric:tabular-nums}
-.moment-comparison span{white-space:nowrap}
+.moment-comparison{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;border-top:1px solid #cdd4c6;font:14px/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.moment-comparison :is(th,td){padding:1px 0;text-align:center}
+.moment-comparison thead th{padding-top:5px}
+.moment-comparison tr>:first-child{text-align:left}
+.moment-comparison tbody th{font-weight:500}
+.plate-caption .figure-talk{grid-area:2/1;margin-top:9px;font-size:13px}
 .home-secondary{padding:clamp(24px,2.5vw,38px) 0}
 .archive-link{margin-top:14px;text-align:right}
 .mini-link{font:600 13px/1.4 var(--sans);text-decoration:none;color:var(--accent);white-space:nowrap;display:inline-flex;gap:9px;align-items:center}

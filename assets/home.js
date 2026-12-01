@@ -8,7 +8,7 @@
   const slider = controls.querySelector("input");
   const readout = controls.querySelector(".parameter-value");
   const momentComparison = figure.querySelector(".moment-comparison");
-  const curveMoment = momentComparison.querySelector(".curve-moment");
+  const curveMoments = momentComparison.querySelectorAll("output");
   const choices = figure.querySelector(".curve-choices");
   const geometryView = figure.querySelector(".geometry-view");
   let geometryViewer;
@@ -153,9 +153,15 @@
     figure.dataset.atDesign = String(a === design);
     let valueText = a === design ? `${value}, spherical ${degree}-design` : value;
     if (degree === 2) {
-      const mean = tennisBallMeanZ2(a, b, height).toFixed(4);
-      if (curveMoment.value !== mean) curveMoment.value = mean;
-      valueText += `, arc-length mean of z squared ${mean}, sphere mean one third`;
+      const z2 = tennisBallMeanZ2(a, b, height);
+      // Shifting t by π/2 interchanges x² and y² and preserves arc length.
+      // Since x² + y² + z² = 1, each horizontal mean is (1 − mean z²)/2.
+      const xy = ((1 - z2) / 2).toFixed(4);
+      const values = [xy, xy, z2.toFixed(4)];
+      curveMoments.forEach((output, i) => {
+        if (output.value !== values[i]) output.value = values[i];
+      });
+      valueText += `, arc-length means of x squared and y squared ${xy}, z squared ${values[2]}, sphere means one third each`;
     }
     slider.setAttribute("aria-valuetext", valueText);
   }
