@@ -18,10 +18,15 @@ function createResearchPlayer(figure, seconds, draw) {
       status.textContent = description;
       slider.setAttribute("aria-valuetext", description);
     }
-    button.textContent = playing ? "Pause" : "Play";
+  }
+
+  function canAnimate() {
+    return playing && visible && !document.hidden;
   }
 
   function tick(now) {
+    frame = null;
+    if (!canAnimate()) return;
     if (lastTime !== null) phase = (phase + (now - lastTime) / (seconds * 1000)) % 1;
     lastTime = now;
     paint();
@@ -29,16 +34,22 @@ function createResearchPlayer(figure, seconds, draw) {
   }
 
   function updatePlayback() {
-    cancelAnimationFrame(frame);
-    lastTime = null;
-    paint();
-    if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    const label = playing ? "Pause" : "Play";
+    if (button.textContent !== label) button.textContent = label;
+    if (canAnimate()) {
+      if (frame === null) frame = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = null;
+      lastTime = null;
+    }
   }
 
   function seek(value) {
     phase = Math.max(0, Math.min(1, value));
     playing = false;
     updatePlayback();
+    paint();
   }
 
   slider.addEventListener("input", () => seek(slider.valueAsNumber / 1000));
@@ -63,6 +74,7 @@ function createResearchPlayer(figure, seconds, draw) {
     }).observe(figure);
   }
   controls.hidden = false;
+  paint();
   updatePlayback();
   return seek;
 }
