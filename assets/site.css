@@ -95,6 +95,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .home-plate[data-at-design="true"] .show-design{background:#f5e6db;border-color:#b3836c;color:#743921}
 .plate-caption{border-top:1px solid #cdd4c6;padding:13px 20px;color:#485647}
 .caption-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
+.sampling-caption{display:grid;grid-template-columns:minmax(0,1fr) auto}
 .figure-caption-text{font:italic 21px/1.2 var(--serif)}
 .curve-source{font:500 13px/1.5 var(--sans)}
 .plate-caption p{max-width:72ch;margin-top:5px;font:14px/1.5 var(--sans)}
