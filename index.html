@@ -49,7 +49,7 @@
       </section>
     </div>
     <figure class="home-plate" id="geometry">
-      <div class="figure-top">
+      <div class="figure-top" id="sampling-curves">
         <span class="figure-title">
           <span class="curves-heading">Sampling curves</span>
           <span class="geometry-heading" inert>Optimal configurations</span>
@@ -91,6 +91,19 @@
           <div class="caption-heading"><span class="figure-caption-text" id="curve-title-2">Tennis-ball curve</span>
             <a class="curve-source" href="https://doi.org/10.1017/fms.2023.106">Ehler &amp; Gröchenig (2023)</a></div>
           <p id="design-note-2">At <i>a</i><sub>2</sub> ≈ 0.7778, arc-length averages along the curve equal spherical averages for every polynomial of degree at most two.</p>
+          <table class="moment-comparison" aria-label="Coordinate-square means along the curve and on the sphere" hidden>
+            <thead>
+              <tr><th scope="col">Mean</th><th scope="col"><i>x</i>²</th><th scope="col"><i>y</i>²</th><th scope="col"><i>z</i>²</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Curve ≈</th>
+                <td><output for="curve-parameter" aria-live="off"></output></td>
+                <td><output for="curve-parameter" aria-live="off"></output></td>
+                <td><output for="curve-parameter" aria-live="off"></output></td>
+              </tr>
+              <tr><th scope="row">Sphere</th><td>⅓</td><td>⅓</td><td>⅓</td></tr>
+            </tbody>
+          </table>
           <noscript><p><a href="assets/sphere-k3.png">View the spherical 3-design at <i>a</i>₃ ≈ 0.7660</a></p></noscript>
         </div>
         <div data-caption="3" inert>
@@ -103,6 +116,7 @@
             <a class="curve-source" href="https://doi.org/10.1007/s00365-018-9443-5" title="Reproducing Kernels for the Irreducible Components of Polynomial Spaces on Unions of Grassmannians, §7.6">Ehler &amp; Gräf (2019)</a></div>
           <p>Six lines join opposite vertices of a regular icosahedron. Pair each line with its perpendicular plane through the center. Together they form a 3-design with the fewest possible subspaces.</p>
         </div>
+        <p class="figure-talk"><a href="files/talks/from-points-to-curves-dubrovnik-2026.pdf">From Points to Curves · Dubrovnik 2026 slides (PDF)</a></p>
       </figcaption>
     </figure>
   </section>
@@ -192,8 +206,7 @@
   <section class="contact-block" id="contact" aria-labelledby="contact-title">
     <div class="contact-identity">
       <h2 id="contact-title">Contact</h2><a href="mailto:martin.ehler@univie.ac.at">martin.ehler@univie.ac.at</a><br>
-      <a href="tel:+431427750729">+43 1 4277 50729</a><br>
-      <a class="mini-link" href="https://univienna.zoom.us/j/3444855504">Zoom office <span class="link-arrow arrow-out" aria-hidden="true"></span></a>
+      <a href="tel:+431427750729">+43 1 4277 50729</a>
     </div>
     <address class="contact-data"><strong>Faculty of Mathematics</strong>University of Vienna<br>Oskar-Morgenstern-Platz 1<br>1090 Vienna, Austria</address>
   </section>

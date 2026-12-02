@@ -7,6 +7,8 @@
   const play = controls.querySelector(".play-curve");
   const slider = controls.querySelector("input");
   const readout = controls.querySelector(".parameter-value");
+  const momentComparison = figure.querySelector(".moment-comparison");
+  const curveMoments = momentComparison.querySelectorAll("output");
   const choices = figure.querySelector(".curve-choices");
   const geometryView = figure.querySelector(".geometry-view");
   let geometryViewer;
@@ -111,6 +113,21 @@
       return [Math.cos(t), Math.sin(t), Math.cos(n * t), Math.sin(n * t), Math.sin(k * t)];
     });
   }
+  function tennisBallMeanZ2(a, b, height) {
+    // For k = 2, |γ′(t)|² = (a + 3b)² + 4ab cos²(2t).
+    // The periodic trapezoidal rule counts the shared endpoint only once.
+    const baseSpeedSquared = (a + 3 * b) ** 2;
+    const heightSquared = height * height;
+    let weightedSum = 0;
+    let speedSum = 0;
+    for (let i = 0; i < harmonics.length - 1; i++) {
+      const sin2tSquared = harmonics[i][4] ** 2;
+      const speed = Math.sqrt(baseSpeedSquared + heightSquared * (1 - sin2tSquared));
+      weightedSum += heightSquared * sin2tSquared * speed;
+      speedSum += speed;
+    }
+    return weightedSum / speedSum;
+  }
   function drawCurve(a) {
     parameter = a;
     const b = 1 - a;
@@ -134,7 +151,19 @@
     readout.textContent = value;
     slider.value = value;
     figure.dataset.atDesign = String(a === design);
-    slider.setAttribute("aria-valuetext", a === design ? `${value}, spherical ${degree}-design` : value);
+    let valueText = a === design ? `${value}, spherical ${degree}-design` : value;
+    if (degree === 2) {
+      const z2 = tennisBallMeanZ2(a, b, height);
+      // Shifting t by π/2 interchanges x² and y² and preserves arc length.
+      // Since x² + y² + z² = 1, each horizontal mean is (1 − mean z²)/2.
+      const xy = ((1 - z2) / 2).toFixed(4);
+      const values = [xy, xy, z2.toFixed(4)];
+      curveMoments.forEach((output, i) => {
+        if (output.value !== values[i]) output.value = values[i];
+      });
+      valueText += `, arc-length means of x squared and y squared ${xy}, z squared ${values[2]}, sphere means one third each`;
+    }
+    slider.setAttribute("aria-valuetext", valueText);
   }
 
   function animate(time) {
@@ -204,6 +233,7 @@
     drawGlobe();
     poster.hidden = true;
     canvas.hidden = controls.hidden = false;
+    momentComparison.hidden = false;
     play.addEventListener("click", () => { playing = !playing; updatePlayback(); });
     slider.addEventListener("input", () => {
       selectParameter(slider.valueAsNumber === Number(design.toFixed(4)) ? design : slider.valueAsNumber);
