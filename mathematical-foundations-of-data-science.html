@@ -9,6 +9,9 @@
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/publications.css?v=topic-intro">
+  <link rel="stylesheet" href="assets/research/figures.css">
+  <script defer src="assets/research/player.js"></script>
+  <script defer src="assets/research/point-cloud.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,9 +29,23 @@
   <main class="wrap" id="main" tabindex="-1">
     <header class="page-intro topic-intro">
       <h1>Mathematical foundations of data science</h1>
-      <p>Selected journal papers</p>
     </header>
+    <figure class="research-figure" id="projected-points">
+      <div class="research-box projection-box">
+        <img class="projection-poster" src="assets/research/projected-points.png" width="480" height="327" alt="Two-dimensional projection of the three overlapping groups of synthetic points.">
+        <canvas width="360" height="245" hidden role="img" aria-label="Animated two-dimensional projection of 186 synthetic points. Three groups, marked by colour and shape, separate and overlap as the projection changes."></canvas>
+        <div class="research-controls" hidden>
+          <button type="button" class="play">Play</button>
+          <label><span>Position on the loop</span><input type="range" min="0" max="1000" value="0" aria-label="Position on the loop"></label>
+          <span class="frame-status" aria-hidden="true"></span>
+        </div>
+      </div>
+      <figcaption>The same 186 points separate into three groups and overlap again as the projection follows a closed curve on the Grassmannian.
+        <span class="figure-credit">Synthetic illustration of the projection idea in <a href="https://doi.org/10.1016/j.patcog.2023.110136">Breger, Karner &amp; Ehler, <i>visClust</i> (2024)</a>.</span>
+      </figcaption>
+    </figure>
     <div class="publication-archive">
+      <h2 class="topic-reading-title">Selected journal papers</h2>
 <!-- BEGIN BIBLIOGRAPHY -->
 <ul class="topic-papers">
 <li><a href="https://doi.org/10.1007/s44439-025-00003-6">Injectivity of ReLU layers: Tools from frame theory</a>
