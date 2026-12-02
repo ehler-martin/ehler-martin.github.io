@@ -123,11 +123,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .focus-list li:before{content:"";width:6px;height:6px;border:1px solid #91513a;border-radius:50%;transform:translateY(-1px);flex:none}
 .profile-note{font:400 14px/1.65 var(--sans);color:var(--muted);max-width:61ch}
 .profile-note a{text-decoration-color:#aaafa2;color:var(--ink)}
-.thesis-jump{display:inline-block;margin-top:8px;font-size:14px}
-.thesis-topics{border-top:1px solid var(--line);padding-block:clamp(24px,2.5vw,38px)}
-.thesis-topics h2{font-size:clamp(26px,2.1vw,32px);letter-spacing:-.035em;margin-bottom:18px}
+.thesis-link{display:inline-block;margin-top:clamp(22px,2vw,32px);max-width:100%;font-size:16px;line-height:1.45;text-wrap:pretty}
+.thesis-page{display:flex;flex-direction:column;min-height:100vh}
+.thesis-page main{flex:1;padding-bottom:clamp(32px,4vw,60px)}
 .thesis-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,3vw,48px)}
-.thesis-groups h3{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.035em}
+.thesis-groups h2{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.035em}
 .thesis-groups dl{margin:8px 0 0}
 .thesis-groups dt{border-top:1px solid var(--line);padding-top:10px;font:470 clamp(17px,1.3vw,20px)/1.2 var(--serif)}
 .thesis-groups dd{margin:4px 0 12px;max-width:65ch;color:var(--muted)}
