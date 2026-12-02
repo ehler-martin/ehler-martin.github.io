@@ -7,8 +7,8 @@
   const play = controls.querySelector(".play-curve");
   const slider = controls.querySelector("input");
   const readout = controls.querySelector(".parameter-value");
-  const momentComparison = figure.querySelector(".moment-comparison");
-  const curveMoments = momentComparison.querySelectorAll("output");
+  const curveDetails = figure.querySelector(".curve-details");
+  const curveMoments = curveDetails.querySelectorAll("output");
   const choices = figure.querySelector(".curve-choices");
   const geometryView = figure.querySelector(".geometry-view");
   let geometryViewer;
@@ -108,33 +108,29 @@
 
   function sampleHarmonics(k) {
     const n = 2 * k - 1;
-    return Array.from({length: 361}, (_, i) => {
+    return Array.from({length: 360}, (_, i) => {
       const t = tau * i / 360;
-      return [Math.cos(t), Math.sin(t), Math.cos(n * t), Math.sin(n * t), Math.sin(k * t)];
+      return [Math.cos(t), Math.sin(t), Math.cos(n * t), Math.sin(n * t), Math.sin(k * t), Math.cos(k * t)];
     });
-  }
-  function tennisBallMeanZ2(a, b, height) {
-    // For k = 2, |γ′(t)|² = (a + 3b)² + 4ab cos²(2t).
-    // The periodic trapezoidal rule counts the shared endpoint only once.
-    const baseSpeedSquared = (a + 3 * b) ** 2;
-    const heightSquared = height * height;
-    let weightedSum = 0;
-    let speedSum = 0;
-    for (let i = 0; i < harmonics.length - 1; i++) {
-      const sin2tSquared = harmonics[i][4] ** 2;
-      const speed = Math.sqrt(baseSpeedSquared + heightSquared * (1 - sin2tSquared));
-      weightedSum += heightSquared * sin2tSquared * speed;
-      speedSum += speed;
-    }
-    return weightedSum / speedSum;
   }
   function drawCurve(a) {
     parameter = a;
     const b = 1 - a;
     const height = 2 * Math.sqrt(a * b);
-    const points = harmonics.map(([cosT, sinT, cosN, sinN, sinK]) =>
-      project(a * cosT + b * cosN, a * sinT - b * sinN, height * sinK)
-    );
+    const n = 2 * degree - 1;
+    const sums = [0, 0, 0];
+    let totalSpeed = 0;
+    const points = harmonics.map(([cosT, sinT, cosN, sinN, sinK, cosK]) => {
+      const x = a * cosT + b * cosN, y = a * sinT - b * sinN, z = height * sinK;
+      // Uniform parameter samples need speed weights to give arc-length averages.
+      const speed = Math.hypot(-a * sinT - n * b * sinN, a * cosT - n * b * cosN, degree * height * cosK);
+      sums[0] += x * x * speed;
+      sums[1] += y * y * speed;
+      sums[2] += z * z * speed;
+      totalSpeed += speed;
+      return project(x, y, z);
+    });
+    points.push(points[0]); // Close the drawing after integrating one period.
     const {front, back} = splitAtHorizon(points);
     ctx.clearRect(0, 0, 320, 320);
     ctx.drawImage(globe, 0, 0, 320, 320);
@@ -151,19 +147,12 @@
     readout.textContent = value;
     slider.value = value;
     figure.dataset.atDesign = String(a === design);
-    let valueText = a === design ? `${value}, spherical ${degree}-design` : value;
-    if (degree === 2) {
-      const z2 = tennisBallMeanZ2(a, b, height);
-      // Shifting t by π/2 interchanges x² and y² and preserves arc length.
-      // Since x² + y² + z² = 1, each horizontal mean is (1 − mean z²)/2.
-      const xy = ((1 - z2) / 2).toFixed(4);
-      const values = [xy, xy, z2.toFixed(4)];
-      curveMoments.forEach((output, i) => {
-        if (output.value !== values[i]) output.value = values[i];
-      });
-      valueText += `, arc-length means of x squared and y squared ${xy}, z squared ${values[2]}, sphere means one third each`;
-    }
-    slider.setAttribute("aria-valuetext", valueText);
+    const means = sums.map(sum => (sum / totalSpeed).toFixed(4));
+    curveMoments.forEach((output, i) => {
+      if (output.value !== means[i]) output.value = means[i];
+    });
+    const valueText = a === design ? `${value}, spherical ${degree}-design` : value;
+    slider.setAttribute("aria-valuetext", `${valueText}, arc-length means: x squared ${means[0]}, y squared ${means[1]}, z squared ${means[2]}, sphere means one third each`);
   }
 
   function animate(time) {
@@ -233,7 +222,6 @@
     drawGlobe();
     poster.hidden = true;
     canvas.hidden = controls.hidden = false;
-    momentComparison.hidden = false;
     play.addEventListener("click", () => { playing = !playing; updatePlayback(); });
     slider.addEventListener("input", () => {
       selectParameter(slider.valueAsNumber === Number(design.toFixed(4)) ? design : slider.valueAsNumber);
@@ -257,6 +245,7 @@
       choice.setAttribute("aria-pressed", String(choice === button));
     }
     geometryView.inert = !geometry;
+    curveDetails.toggleAttribute("inert", geometry);
     figure.querySelector(".curves-heading").inert = geometry;
     figure.querySelector(".geometry-heading").inert = !geometry;
     figure.querySelector(".curve-view").inert = geometry;
