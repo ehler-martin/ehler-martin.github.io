@@ -188,3 +188,13 @@
   .pub-year > h2 { position: static; }
   .pub-record { break-inside: avoid; }
 }
+
+.topic-papers {
+  max-width: 80ch;
+  margin: 0.6rem 0 2.5rem;
+  padding-inline-start: 1.15rem;
+}
+.topic-papers li { margin-block-end: 1rem; padding-inline-start: 0.2rem; }
+.topic-papers li::marker { color: var(--accent); }
+.topic-papers a { font: 500 1.16rem/1.35 var(--serif); }
+.topic-papers .pub-citation { display: block; margin-top: 0.15rem; }
