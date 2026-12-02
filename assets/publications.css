@@ -189,6 +189,11 @@
   .pub-record { break-inside: avoid; }
 }
 
+.topic-intro {
+  --page-title-size: clamp(2.125rem, 3vw, 3rem);
+  display: block;
+}
+.topic-intro p { margin-top: 0.5rem; }
 .topic-papers {
   max-width: 80ch;
   margin: 0.6rem 0 2.5rem;
