@@ -10,7 +10,8 @@
 .research-figure { width: 100%; margin: 0 0 1.65rem; }
 .larger-figure { --figure-column: clamp(14.5rem, 29vw, 20rem); }
 .larger-figure > .research-figure { max-width: 20rem; }
-#tiger-eye { position: relative; max-width: 41rem; }
+.tiger-topic { --figure-column: min(43%, 34rem); }
+#tiger-eye { position: relative; max-width: 41rem; container-type: inline-size; }
 .research-box {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -105,7 +106,7 @@
   border: 1px dashed #745336;
   outline: 1px solid #fff9de;
 }
-@media (min-width: 32rem) {
+@container (min-width: 24rem) {
   #tiger-eye .research-controls { grid-template-columns: auto minmax(0, 1fr) auto auto; }
 }
 @media (max-width: 37.5rem) {
