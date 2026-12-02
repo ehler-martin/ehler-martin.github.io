@@ -143,6 +143,7 @@ def main():
             if row["type"] != "Journal article":
                 raise ValueError(f"Expected a journal article for {url}")
             selected_papers[url] = (
+                int(year),
                 f'<li><a href="{escape(url, quote=True)}">{escape(row["title"])}</a>\n'
                 f'  <p class="pub-citation">{", ".join(byline)} ({year}) · '
                 f'{escape(row["venue"])}</p></li>'
@@ -165,7 +166,9 @@ def main():
     </div>"""
     write_bibliography(here.parent / "publications.html", html)
     for topic, urls in topic_pages.items():
-        items = "\n".join(selected_papers[url] for url in urls)
+        papers = [selected_papers[url] for url in urls]
+        papers.sort(key=lambda paper: paper[0], reverse=True)
+        items = "\n".join(citation for _, citation in papers)
         write_bibliography(here.parent / f"{topic}.html", f'<ul class="topic-papers">\n{items}\n</ul>')
 
 

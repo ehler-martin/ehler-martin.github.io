@@ -1,23 +1,27 @@
 {
   "numerical-harmonic-analysis": [
     "https://doi.org/10.1137/24M1650399",
-    "https://doi.org/10.1090/mcom/3930"
+    "https://doi.org/10.1090/mcom/3930",
+    "https://doi.org/10.1007/s00365-023-09638-0"
   ],
   "mathematical-foundations-of-data-science": [
-    "https://doi.org/10.1109/tpami.2012.270",
     "https://doi.org/10.1007/s44439-025-00003-6",
-    "https://doi.org/10.1016/j.patcog.2023.110136"
+    "https://doi.org/10.1016/j.patcog.2023.110136",
+    "https://doi.org/10.1109/tpami.2012.270"
   ],
   "approximation-theory": [
-    "https://doi.org/10.1016/j.jat.2008.09.007",
-    "https://doi.org/10.1007/s10208-021-09491-2"
+    "https://doi.org/10.1007/s10208-021-09491-2",
+    "https://doi.org/10.1016/j.jat.2017.09.001",
+    "https://doi.org/10.1016/j.jat.2008.09.007"
   ],
   "t-design-curves": [
-    "https://doi.org/10.1017/fms.2023.106",
-    "https://doi.org/10.1090/btran/259"
+    "https://doi.org/10.1090/btran/259",
+    "https://doi.org/10.1007/s00454-026-00861-7",
+    "https://doi.org/10.1017/fms.2023.106"
   ],
   "biomedical-data-analysis": [
-    "https://doi.org/10.1089/cmb.2012.0187",
-    "https://doi.org/10.1553/etna_vol51s63"
+    "https://doi.org/10.1007/s10851-019-00902-2",
+    "https://doi.org/10.1038/eye.2017.61",
+    "https://doi.org/10.1371/journal.pone.0131881"
   ]
 }
