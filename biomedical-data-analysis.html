@@ -9,6 +9,8 @@
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/publications.css?v=topic-intro">
+  <link rel="stylesheet" href="assets/research/figures.css">
+  <script defer src="assets/research/retinal-fluid.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,9 +28,21 @@
   <main class="wrap" id="main" tabindex="-1">
     <header class="page-intro topic-intro">
       <h1>Biomedical data analysis</h1>
-      <p>Selected journal papers</p>
     </header>
+    <figure class="research-figure" id="retinal-fluid">
+      <div class="research-box">
+        <img class="oct-image annotated" src="assets/research/oct-outline.png" width="1404" height="592" alt="Retinal OCT cross-section next to an enlarged view of the boxed region. A gold contour marks one fluid pocket.">
+        <img class="oct-image raw" hidden src="assets/research/oct-original.png" width="1404" height="592" alt="The same retinal cross-section and enlarged region without the outline.">
+        <div class="research-controls" hidden>
+          <button type="button" class="toggle-outline">Hide outline</button>
+        </div>
+      </div>
+      <figcaption>The dashed box locates the enlarged region. Toggle the hand-drawn outline to see which pixels belong to the fluid pocket.
+        <span class="figure-credit">Research paper · <a href="https://doi.org/10.1038/eye.2017.61">Breger et al., <i>Eye</i> (2017)</a>. Scan cropped from <a href="https://doi.org/10.3390/s20072004">de Moura, Vidal, Novo, Rouco, Penedo &amp; Ortega, Figure 1b (2020)</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Crop box and illustrative contour added.</span>
+      </figcaption>
+    </figure>
     <div class="publication-archive">
+      <h2 class="topic-reading-title">Selected journal papers</h2>
 <!-- BEGIN BIBLIOGRAPHY -->
 <ul class="topic-papers">
 <li><a href="https://doi.org/10.1007/s10851-019-00902-2">On orthogonal projections for dimension reduction and applications in augmented target loss functions for learning problems</a>

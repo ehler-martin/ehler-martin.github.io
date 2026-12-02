@@ -9,6 +9,9 @@
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/publications.css?v=topic-intro">
+  <link rel="stylesheet" href="assets/research/figures.css">
+  <script defer src="assets/research/player.js"></script>
+  <script defer src="assets/research/tiger-eye.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,9 +29,37 @@
   <main class="wrap" id="main" tabindex="-1">
     <header class="page-intro topic-intro">
       <h1>Approximation theory</h1>
-      <p>Selected journal papers</p>
     </header>
+    <figure class="research-figure" id="tiger-eye">
+      <div class="research-box">
+        <div class="tiger-pair">
+          <div>
+            <h2>The tiger’s eye</h2>
+            <div class="tiger-frame full-eye">
+              <img src="assets/research/tiger-eye.jpg" width="170" height="170" alt="The tiger’s eye and its successive curve approximations. The box marks the enlarged region.">
+            </div>
+          </div>
+          <div>
+            <h2>Detail of the iris</h2>
+            <div class="tiger-frame iris-detail">
+              <img src="assets/research/tiger-eye.jpg" width="170" height="170" alt="Enlarged detail of the marked area at the same stage of the approximation.">
+            </div>
+          </div>
+        </div>
+        <div class="research-controls" hidden>
+          <button type="button" class="play">Play</button>
+          <label><span>Image sequence</span><input type="range" min="0" max="1000" value="0" aria-label="Image sequence"></label>
+          <span class="frame-status" aria-hidden="true"></span>
+          <button type="button" class="original">Original</button>
+          <button type="button" class="finest">Finest curve</button>
+        </div>
+      </div>
+      <figcaption>A coarse curve successively refines to recover the pupil, iris and surrounding stripes.
+        <span class="figure-credit">Image and curves from <a href="https://doi.org/10.1007/s10208-021-09491-2">Ehler, Gräf, Neumayer &amp; Steidl, Figure 3 (2021)</a>. Panels resized, crossfaded and enlarged. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span>
+      </figcaption>
+    </figure>
     <div class="publication-archive">
+      <h2 class="topic-reading-title">Selected journal papers</h2>
 <!-- BEGIN BIBLIOGRAPHY -->
 <ul class="topic-papers">
 <li><a href="https://doi.org/10.1007/s10208-021-09491-2">Curve based approximation of measures on manifolds by discrepancy minimization</a>
