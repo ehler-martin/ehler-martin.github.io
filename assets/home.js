@@ -21,7 +21,7 @@
   // value the normalized arc-length mean of z² equals 1/3.
   const families = {
     2: {design: 0.7777999002629707, title: "Tennis-ball curve", poster: "sphere.png"},
-    3: {design: 0.7660487581673754, title: "Spherical curve with threefold symmetry", poster: "sphere-k3.png"}
+    3: {design: 0.7660487581673754, title: "Spherical curve", poster: "sphere-k3.png"}
   };
   const tau = 2 * Math.PI;
   let degree, design, harmonics, stops;
