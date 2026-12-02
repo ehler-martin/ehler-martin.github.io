@@ -104,7 +104,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .moment-comparison tr>:first-child{text-align:left}
 .moment-comparison tbody th{font-weight:500}
 .plate-caption .curve-details{grid-area:2/1;min-width:0}
-.plate-caption .figure-talk{margin-top:9px;font-size:13px}
 .home-secondary{padding:clamp(24px,2.5vw,38px) 0}
 .archive-link{margin-top:14px;text-align:right}
 .mini-link{font:600 13px/1.4 var(--sans);text-decoration:none;color:var(--accent);white-space:nowrap;display:inline-flex;gap:9px;align-items:center}
