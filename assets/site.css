@@ -127,6 +127,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .thesis-link{display:inline-block;margin-top:clamp(4rem,8vw,7rem);max-width:100%;font-size:16px;line-height:1.45;text-wrap:pretty}
 .thesis-page{--page-title-size:clamp(1.875rem,2.5vw,2.375rem);display:flex;flex-direction:column;min-height:100vh}
 .thesis-page main{flex:1;padding-bottom:clamp(32px,4vw,60px)}
+.thesis-page .page-intro p{max-width:none}
 .thesis-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,3vw,48px)}
 .thesis-groups h2{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.035em}
 .thesis-groups dl{margin:8px 0 0}
