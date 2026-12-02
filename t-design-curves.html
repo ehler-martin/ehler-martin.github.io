@@ -9,6 +9,8 @@
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/publications.css?v=topic-intro">
+  <link rel="stylesheet" href="assets/research/figures.css?v=tennis-ball">
+  <script defer src="assets/research/tennis-ball.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,12 +25,12 @@
       <img class="masthead-logo" src="assets/university-of-vienna.png" width="2000" height="1000" alt="University of Vienna">
     </div>
   </header>
-  <main class="wrap" id="main" tabindex="-1">
+  <main class="wrap research-topic larger-figure" id="main" tabindex="-1">
     <header class="page-intro topic-intro">
       <h1><i>t</i>-design curves</h1>
-      <p>Selected journal papers</p>
     </header>
     <div class="publication-archive">
+      <h2 class="topic-reading-title">Selected journal papers</h2>
 <!-- BEGIN BIBLIOGRAPHY -->
 <ul class="topic-papers">
 <li><a href="https://doi.org/10.1090/btran/259">From point sets to curves: t-designs and Marcinkiewicz–Zygmund inequalities on the sphere</a>
@@ -42,7 +44,21 @@
 </ul>
 <!-- END BIBLIOGRAPHY -->
     </div>
-
+    <figure class="research-figure" id="tennis-ball-curve">
+      <div class="research-box">
+        <video id="tennis-ball-movie" width="376" height="376" autoplay muted loop playsinline controls
+               poster="assets/research/tennis-ball-poster.png" src="assets/research/tennis-ball-curve.mp4"
+               aria-label="A shaded gray sphere rotates to show the black tennis-ball curve on its surface.">
+          <img src="assets/research/tennis-ball-poster.png" width="376" height="376" alt="The tennis-ball curve on a shaded sphere.">
+        </video>
+        <div class="research-controls" hidden>
+          <button type="button" class="play" aria-controls="tennis-ball-movie">Play</button>
+        </div>
+      </div>
+      <figcaption>The tennis-ball curve is a spherical 2-design. For every polynomial of degree at most two, its arc-length average along the curve equals its average over the sphere.
+        <span class="figure-credit"><a href="https://doi.org/10.1017/fms.2023.106">Ehler &amp; Gröchenig (2023), Fig. 1(a)</a></span>
+      </figcaption>
+    </figure>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner"><span>© 2026 Martin Ehler</span>

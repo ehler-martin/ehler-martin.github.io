@@ -18,7 +18,7 @@
   background: #f8f8f2;
 }
 .research-figure [hidden] { display: none !important; }
-.projection-box :is(canvas, img), .oct-panels img {
+.projection-box :is(canvas, img), .oct-panels img, #tennis-ball-curve video {
   display: block;
   width: 100%;
   height: auto;
