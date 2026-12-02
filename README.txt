@@ -37,6 +37,7 @@ assets/journey.css         Map and city label styles
 assets/publications.css    Publication list and explorer styles
 
 To maintain the bibliography, edit editing/publications.json in a text editor.
+Include "biomedical" in a paper’s topics list to feature it on the Biomedical data analysis page.
 Copy an existing record to add a paper. To update the static HTML and collaborator counts, run
 the following from this folder with Python 3.8 or later:
 

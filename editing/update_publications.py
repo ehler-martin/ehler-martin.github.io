@@ -79,10 +79,23 @@ def graph(collaborators, counts):
     </section>"""
 
 
+def year_sections(papers_by_heading):
+    groups = []
+    for heading, papers in papers_by_heading.items():
+        heading_id = "pub-preprints" if heading == "Preprints" else f"pub-y{heading}"
+        groups.append(f"""
+        <section class="pub-year" aria-labelledby="{heading_id}">
+          <h2 id="{heading_id}">{heading}</h2>
+          <ul class="pub-list">{''.join(papers)}</ul>
+        </section>""")
+    return f'<div class="pub-sections">{"".join(groups)}</div>'
+
+
 def main():
     here = Path(__file__).resolve().parent
     rows = json.loads((here / "publications.json").read_text(encoding="utf-8"))
     papers_by_heading = defaultdict(list)
+    biomedical_by_heading = defaultdict(list)
     collaborators = {}
     counts = Counter()
     order = {"Journal article": 0, "Conference paper": 1}
@@ -124,14 +137,8 @@ def main():
               <span class="pub-byline">{', '.join(byline)}</span> · <span class="pub-venue">{escape(row['venue'])}</span></p>
           </li>"""
         papers_by_heading[heading].append(item)
-    groups = []
-    for heading, papers in papers_by_heading.items():
-        heading_id = "pub-preprints" if heading == "Preprints" else f"pub-y{heading}"
-        groups.append(f"""
-        <section class="pub-year" aria-labelledby="{heading_id}">
-          <h2 id="{heading_id}">{heading}</h2>
-          <ul class="pub-list">{''.join(papers)}</ul>
-        </section>""")
+        if "biomedical" in row.get("topics", []):
+            biomedical_by_heading[heading].append(item)
 
     html = f"""
     <div class="publication-archive" id="publication-archive">
@@ -145,15 +152,19 @@ def main():
         </div>
         {graph(collaborators, counts)}
       </div>
-      <div class="pub-sections">{''.join(groups)}</div>
+      {year_sections(papers_by_heading)}
       {'' if rows else '<p>No publications listed.</p>'}
     </div>"""
-    page = here.parent / "publications.html"
+    write_bibliography(here.parent / "publications.html", html)
+    write_bibliography(here.parent / "biomedical-data-analysis.html", year_sections(biomedical_by_heading))
+
+
+def write_bibliography(page, html):
     source = page.read_text(encoding="utf-8")
     start = "<!-- BEGIN BIBLIOGRAPHY -->"
     end = "<!-- END BIBLIOGRAPHY -->"
     if source.count(start) != 1 or source.count(end) != 1:
-        raise ValueError("The bibliography markers in publications.html are missing or duplicated.")
+        raise ValueError(f"The bibliography markers in {page.name} are missing or duplicated.")
     before, _, rest = source.partition(start)
     _, marker, after = rest.partition(end)
     if not marker:
@@ -162,7 +173,7 @@ def main():
     temporary = page.with_suffix(".html.tmp")
     temporary.write_text(result, encoding="utf-8")
     temporary.replace(page)
-    print(f"Updated {page.name} with {len(rows)} works.")
+    print(f"Updated {page.name}.")
 
 
 if __name__ == "__main__":
