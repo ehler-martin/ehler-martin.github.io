@@ -128,16 +128,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .thesis-page{--page-title-size:clamp(1.875rem,2.5vw,2.375rem);display:flex;flex-direction:column;min-height:100vh}
 .thesis-page main{flex:1;padding-bottom:clamp(32px,4vw,60px)}
 .thesis-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,3vw,48px)}
-.thesis-groups h2,.completed-theses h2{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.035em}
+.thesis-groups h2{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.035em}
 .thesis-groups dl{margin:8px 0 0}
 .thesis-groups dt{border-top:1px solid var(--line);padding-top:10px;font:470 clamp(17px,1.3vw,20px)/1.2 var(--serif)}
 .thesis-groups dd{margin:4px 0 12px;max-width:65ch;color:var(--muted)}
 .thesis-groups dd:last-child{margin-bottom:0}
-.completed-theses{margin-top:clamp(2rem,4vw,3.5rem);max-width:76rem}
-.completed-theses ul{list-style:none;padding:0;margin:.75rem 0 0}
-.completed-theses li{display:grid;grid-template-columns:4ch 11rem minmax(0,1fr);column-gap:1.5rem;align-items:baseline;padding:.65rem 0;border-top:1px solid var(--line)}
-.completed-theses time{color:var(--muted);font-variant-numeric:tabular-nums}
-.completed-theses a{font:470 1.15rem/1.35 var(--serif)}
+.completed-theses{margin-top:2.5rem;max-width:70rem;color:var(--muted)}
+.completed-theses h2{font-size:1.125rem;letter-spacing:-.02em}
+.completed-theses ul{list-style:none;padding:0;margin:.5rem 0 0;font-size:.9375rem;line-height:1.45}
+.completed-theses li{display:grid;grid-template-columns:4ch 10rem minmax(0,1fr);column-gap:1.25rem;align-items:baseline;padding:.25rem 0}
+.completed-theses time{font-variant-numeric:tabular-nums}
 @media(max-width:42rem){
   .completed-theses li{grid-template-columns:4ch minmax(0,1fr);gap:.15rem 1rem}
   .completed-theses a{grid-column:2;overflow-wrap:anywhere}
