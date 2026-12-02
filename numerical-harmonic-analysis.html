@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/publications.css?v=topic-intro">
+  <link rel="stylesheet" href="assets/research/figures.css?v=sidebar-2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,12 +24,12 @@
       <img class="masthead-logo" src="assets/university-of-vienna.png" width="2000" height="1000" alt="University of Vienna">
     </div>
   </header>
-  <main class="wrap" id="main" tabindex="-1">
+  <main class="wrap research-topic larger-figure" id="main" tabindex="-1">
     <header class="page-intro topic-intro">
       <h1>Numerical harmonic analysis</h1>
-      <p>Selected journal papers</p>
     </header>
     <div class="publication-archive">
+      <h2 class="topic-reading-title">Selected journal papers</h2>
 <!-- BEGIN BIBLIOGRAPHY -->
 <ul class="topic-papers">
 <li><a href="https://doi.org/10.1137/24M1650399">Quantitative estimates: How well does the discrete Fourier transform approximate the Fourier transform on ℝ?</a>
@@ -42,7 +43,17 @@
 </ul>
 <!-- END BIBLIOGRAPHY -->
     </div>
-
+    <figure class="research-figure" id="fourier-sampling-error">
+      <div class="research-box projection-box">
+        <a href="assets/research/fourier-sampling-error.png" aria-label="View the Fourier approximation error plot at full size">
+          <img src="assets/research/fourier-sampling-error.png" width="1035" height="912"
+               alt="Logarithmic plot of DFT approximation error against sample count. The error decreases faster with adapted spacing than with standard spacing. The highlighted points are both near 3 × 10⁻⁵.">
+        </a>
+      </div>
+      <figcaption>For <i>f</i><sup>2,4</sup>, 4,096 samples on the adapted grid give about the same error as 131,072 on the standard grid.
+        <span class="figure-credit"><a href="https://doi.org/10.1137/24M1650399">Ehler, Gröchenig &amp; Klotz (2026)</a></span>
+      </figcaption>
+    </figure>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner"><span>© 2026 Martin Ehler</span>
