@@ -95,7 +95,14 @@ def main():
     here = Path(__file__).resolve().parent
     rows = json.loads((here / "publications.json").read_text(encoding="utf-8"))
     papers_by_heading = defaultdict(list)
-    biomedical_by_heading = defaultdict(list)
+    topic_pages = (
+        "numerical-harmonic-analysis",
+        "mathematical-foundations-of-data-science",
+        "approximation-theory",
+        "t-design-curves",
+        "biomedical-data-analysis",
+    )
+    selected_papers = {topic: [] for topic in topic_pages}
     collaborators = {}
     counts = Counter()
     order = {"Journal article": 0, "Conference paper": 1}
@@ -137,8 +144,14 @@ def main():
               <span class="pub-byline">{', '.join(byline)}</span> · <span class="pub-venue">{escape(row['venue'])}</span></p>
           </li>"""
         papers_by_heading[heading].append(item)
-        if "biomedical" in row.get("topics", []):
-            biomedical_by_heading[heading].append(item)
+        for topic in row.get("selected_for", []):
+            if row["type"] != "Journal article" or not url:
+                raise ValueError(f"Expected a linked journal article for {topic}: {row['title']}")
+            selected_papers[topic].append(
+                f'<li><a href="{escape(url, quote=True)}">{escape(row["title"])}</a>\n'
+                f'  <p class="pub-citation">{", ".join(byline)} ({year}) · '
+                f'{escape(row["venue"])}</p></li>'
+            )
 
     html = f"""
     <div class="publication-archive" id="publication-archive">
@@ -156,7 +169,9 @@ def main():
       {'' if rows else '<p>No publications listed.</p>'}
     </div>"""
     write_bibliography(here.parent / "publications.html", html)
-    write_bibliography(here.parent / "biomedical-data-analysis.html", year_sections(biomedical_by_heading))
+    for topic, papers in selected_papers.items():
+        items = "\n".join(papers)
+        write_bibliography(here.parent / f"{topic}.html", f'<ul class="topic-papers">\n{items}\n</ul>')
 
 
 def write_bibliography(page, html):

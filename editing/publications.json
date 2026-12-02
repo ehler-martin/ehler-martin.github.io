@@ -75,6 +75,9 @@
     "topics": [
       "geometry",
       "harmonic"
+    ],
+    "selected_for": [
+      "t-design-curves"
     ]
   },
   {
@@ -86,6 +89,9 @@
     "type": "Journal article",
     "topics": [
       "harmonic"
+    ],
+    "selected_for": [
+      "numerical-harmonic-analysis"
     ]
   },
   {
@@ -111,6 +117,9 @@
     "topics": [
       "harmonic",
       "learning"
+    ],
+    "selected_for": [
+      "mathematical-foundations-of-data-science"
     ]
   },
   {
@@ -191,6 +200,9 @@
     "type": "Journal article",
     "topics": [
       "learning"
+    ],
+    "selected_for": [
+      "mathematical-foundations-of-data-science"
     ]
   },
   {
@@ -203,6 +215,9 @@
     "topics": [
       "geometry",
       "harmonic"
+    ],
+    "selected_for": [
+      "numerical-harmonic-analysis"
     ]
   },
   {
@@ -238,6 +253,9 @@
     "type": "Journal article",
     "topics": [
       "geometry"
+    ],
+    "selected_for": [
+      "t-design-curves"
     ]
   },
   {
@@ -260,8 +278,7 @@
     "url": "https://doi.org/10.1117/12.2611819",
     "type": "Conference paper",
     "topics": [
-      "signals",
-      "biomedical"
+      "signals"
     ]
   },
   {
@@ -278,7 +295,10 @@
     "year": 2021,
     "venue": "Foundations of Computational Mathematics, 21(6), 1595–1642",
     "url": "https://doi.org/10.1007/s10208-021-09491-2",
-    "type": "Journal article"
+    "type": "Journal article",
+    "selected_for": [
+      "approximation-theory"
+    ]
   },
   {
     "title": "Orthogonal projections for image quality analyses applied to MRI",
@@ -294,10 +314,7 @@
     "year": 2020,
     "venue": "Journal of Mathematical Imaging and Vision, 62, 376–394",
     "url": "https://doi.org/10.1007/s10851-019-00902-2",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Automated quantification of photoreceptor alteration in macular disease using optical coherence tomography and deep learning",
@@ -305,10 +322,7 @@
     "year": 2020,
     "venue": "Scientific Reports, 10(1), 5619",
     "url": "https://doi.org/10.1038/s41598-020-62329-9",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "An amplified-target loss approach for photoreceptor layer segmentation in pathological OCT scans",
@@ -316,10 +330,7 @@
     "year": 2019,
     "venue": "Ophthalmic Medical Image Analysis (OMIA at MICCAI), 26–34",
     "url": "https://doi.org/10.1007/978-3-030-32956-3_4",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "A randomized multivariate matrix pencil method for superresolution microscopy",
@@ -359,7 +370,10 @@
     "year": 2018,
     "venue": "Journal of Approximation Theory, 225, 41–57",
     "url": "https://doi.org/10.1016/j.jat.2017.09.001",
-    "type": "Journal article"
+    "type": "Journal article",
+    "selected_for": [
+      "approximation-theory"
+    ]
   },
   {
     "title": "From low- to high-dimensional moments without magic",
@@ -367,7 +381,10 @@
     "year": 2018,
     "venue": "Journal of Theoretical Probability, 31(4), 2167–2193",
     "url": "https://doi.org/10.1007/s10959-017-0785-x",
-    "type": "Journal article"
+    "type": "Journal article",
+    "selected_for": [
+      "mathematical-foundations-of-data-science"
+    ]
   },
   {
     "title": "Supervised learning and dimension reduction techniques for quantification of retinal fluid in optical coherence tomography images",
@@ -375,10 +392,7 @@
     "year": 2017,
     "venue": "Eye, 31(8), 1212–1220",
     "url": "https://doi.org/10.1038/eye.2017.61",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Optimal configurations of lines and a statistical application",
@@ -426,10 +440,7 @@
     "year": 2016,
     "venue": "2nd IMA Conference on the Mathematical Challenges of Big Data, London",
     "url": "https://ucrisportal.univie.ac.at/en/publications/an-efficient-learning-pipeline-for-quantification-of-retinal-flui/",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Phase retrieval using random cubatures and fusion frames of positive semidefinite matrices",
@@ -461,10 +472,7 @@
     "year": 2015,
     "venue": "PLOS ONE, 10(7), e0131881",
     "url": "https://doi.org/10.1371/journal.pone.0131881",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Tight and random nonorthogonal fusion frames",
@@ -504,7 +512,10 @@
     "year": 2013,
     "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 35(5), 1274–1280",
     "url": "https://doi.org/10.1109/tpami.2012.270",
-    "type": "Journal article"
+    "type": "Journal article",
+    "selected_for": [
+      "biomedical-data-analysis"
+    ]
   },
   {
     "title": "Tight p-fusion frames",
@@ -528,10 +539,7 @@
     "year": 2013,
     "venue": "Journal of Biomedical Optics, 18(10), 100503",
     "url": "https://doi.org/10.1117/1.jbo.18.10.100503",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Probabilistic frames: An overview",
@@ -571,7 +579,10 @@
     "year": 2012,
     "venue": "Journal of Computational Biology, 19(11), 1251–1264",
     "url": "https://doi.org/10.1089/cmb.2012.0187",
-    "type": "Journal article"
+    "type": "Journal article",
+    "selected_for": [
+      "biomedical-data-analysis"
+    ]
   },
   {
     "title": "Sparse endmember extraction and demixing",
@@ -587,10 +598,7 @@
     "year": 2013,
     "venue": "Excursions in Harmonic Analysis, Volume 2, 355–371",
     "url": "https://doi.org/10.1007/978-0-8176-8379-5_18",
-    "type": "Book chapter",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Book chapter"
   },
   {
     "title": "Learning biomedical data locally using diffusion geometry techniques",
@@ -622,10 +630,7 @@
     "year": 2011,
     "venue": "Biomedical Optics Express, 2(5), 1040–1058",
     "url": "https://doi.org/10.1364/boe.2.001040",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Extended correction model for retinal optical imaging",
@@ -633,10 +638,7 @@
     "year": 2011,
     "venue": "IEEE International Conference on Computational Advances in Bio and Medical Sciences (ICCABS), 93–98",
     "url": "https://doi.org/10.1109/iccabs.2011.5729951",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Nonlinear gene cluster analysis with labeling for microarray gene expression data in organ development",
@@ -644,10 +646,7 @@
     "year": 2011,
     "venue": "BMC Proceedings, 5(S2), S3",
     "url": "https://doi.org/10.1186/1753-6561-5-s2-s3",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "RedundancyMiner: De-replication of redundant GO categories in microarray and proteomics analysis",
@@ -655,10 +654,7 @@
     "year": 2011,
     "venue": "BMC Bioinformatics, 12(1), 52",
     "url": "https://doi.org/10.1186/1471-2105-12-52",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Disorder disguised as order: The science of randomness",
@@ -674,10 +670,7 @@
     "year": 2011,
     "venue": "SPIE Medical Imaging: Image Processing, 7962, 79624N",
     "url": "https://doi.org/10.1117/12.878709",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Modeling photo-bleaching kinetics to map local variations in rod rhodopsin density",
@@ -685,10 +678,7 @@
     "year": 2011,
     "venue": "SPIE Medical Imaging: Computer-Aided Diagnosis, 7963, 79633R",
     "url": "https://doi.org/10.1117/12.878421",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "The minimal degree of solutions to polynomial equations used for the construction of refinable functions",
@@ -720,10 +710,7 @@
     "year": 2010,
     "venue": "Journal of Biomedical Optics, 15(4), 046013",
     "url": "https://doi.org/10.1117/1.3470094",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Principal component model of multispectral data for near real-time skin chromophore mapping",
@@ -731,10 +718,7 @@
     "year": 2010,
     "venue": "Journal of Biomedical Optics, 15(4), 046007",
     "url": "https://doi.org/10.1117/1.3463010",
-    "type": "Journal article",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Analysis of temporal-spatial co-variation within gene expression microarray data in an organogenesis model",
@@ -742,10 +726,7 @@
     "year": 2010,
     "venue": "Bioinformatics Research and Applications (ISBRA), 38–49",
     "url": "https://doi.org/10.1007/978-3-642-13078-6_6",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Directional equilibrium of gene regulatory networks in developmental biology",
@@ -753,10 +734,7 @@
     "year": 2010,
     "venue": "International Conference on Bioinformatics and Computational Biology (BIOCOMP), 750–754",
     "url": "https://dblp.org/rec/conf/biocomp/EhlerBB10",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Frame potential classification algorithm for retinal data",
@@ -764,10 +742,7 @@
     "year": 2010,
     "venue": "26th Southern Biomedical Engineering Conference (SBEC), 496–499",
     "url": "https://doi.org/10.1007/978-3-642-14998-6_127",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Sparse representation and variational methods in retinal image processing",
@@ -775,10 +750,7 @@
     "year": 2010,
     "venue": "26th Southern Biomedical Engineering Conference (SBEC), 361–364",
     "url": "https://doi.org/10.1007/978-3-642-14998-6_92",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "High-resolution autofluorescence imaging for mapping molecular processes within the human retina",
@@ -786,10 +758,7 @@
     "year": 2010,
     "venue": "26th Southern Biomedical Engineering Conference (SBEC), 344–347",
     "url": "https://doi.org/10.1007/978-3-642-14998-6_88",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Wavelet packets for multi- and hyper-spectral imagery",
@@ -805,10 +774,7 @@
     "year": 2010,
     "venue": "Biomedical Optics and 3-D Imaging, BME6",
     "url": "https://doi.org/10.1364/biomed.2010.bme6",
-    "type": "Conference paper",
-    "topics": [
-      "biomedical"
-    ]
+    "type": "Conference paper"
   },
   {
     "title": "Nonlinear approximation schemes associated with nonseparable wavelet bi-frames",
