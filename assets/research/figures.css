@@ -10,7 +10,7 @@
 .research-figure { width: 100%; margin: 0 0 1.65rem; }
 .larger-figure { --figure-column: clamp(14.5rem, 29vw, 20rem); }
 .larger-figure > .research-figure { max-width: 20rem; }
-#tiger-eye { position: relative; }
+#tiger-eye { position: relative; max-width: 41rem; }
 .research-box {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -63,6 +63,7 @@
 .frame-status { grid-column: 1 / -1; font-variant-numeric: tabular-nums; font-size: 0.8rem; }
 #tiger-eye .frame-status { display: none; }
 .tiger-pair, .oct-panels { display: grid; gap: 0.35rem; padding: 0.35rem; }
+.tiger-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .image-credit {
   position: absolute;
   top: 0.55rem;
@@ -102,6 +103,9 @@
   width: 32%; height: 32%;
   border: 1px dashed #745336;
   outline: 1px solid #fff9de;
+}
+@media (min-width: 32rem) {
+  #tiger-eye .research-controls { grid-template-columns: auto minmax(0, 1fr) auto auto; }
 }
 @media (max-width: 37.5rem) {
   .research-topic { grid-template-columns: minmax(0, 1fr); }
