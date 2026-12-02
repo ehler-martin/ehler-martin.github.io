@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#faf9f5">
   <title>Martin Ehler | Mathematics, University of Vienna</title>
   <link rel="icon" type="image/png" href="assets/mark.png">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=curve-means-2">
   
-  <script defer src="assets/home.js"></script>
+  <script defer src="assets/home.js?v=curve-means-2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -92,19 +92,6 @@
           <div class="caption-heading"><span class="figure-caption-text" id="curve-title-2">Tennis-ball curve</span>
             <a class="curve-source" href="https://doi.org/10.1017/fms.2023.106">Ehler &amp; Gröchenig (2023)</a></div>
           <p id="design-note-2">At <i>a</i><sub>2</sub> ≈ 0.7778, arc-length averages along the curve equal spherical averages for every polynomial of degree at most two.</p>
-          <table class="moment-comparison" aria-label="Coordinate-square means along the curve and on the sphere" hidden>
-            <thead>
-              <tr><th scope="col">Mean</th><th scope="col"><i>x</i>²</th><th scope="col"><i>y</i>²</th><th scope="col"><i>z</i>²</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Curve ≈</th>
-                <td><output for="curve-parameter" aria-live="off"></output></td>
-                <td><output for="curve-parameter" aria-live="off"></output></td>
-                <td><output for="curve-parameter" aria-live="off"></output></td>
-              </tr>
-              <tr><th scope="row">Sphere</th><td>⅓</td><td>⅓</td><td>⅓</td></tr>
-            </tbody>
-          </table>
           <noscript><p><a href="assets/sphere-k3.png">View the spherical 3-design at <i>a</i>₃ ≈ 0.7660</a></p></noscript>
         </div>
         <div data-caption="3" inert>
@@ -117,7 +104,22 @@
             <a class="curve-source" href="https://doi.org/10.1007/s00365-018-9443-5" title="Reproducing Kernels for the Irreducible Components of Polynomial Spaces on Unions of Grassmannians, §7.6">Ehler &amp; Gräf (2019)</a></div>
           <p>Six lines join opposite vertices of a regular icosahedron. Pair each line with its perpendicular plane through the center. Together they form a 3-design with the fewest possible subspaces.</p>
         </div>
-        <p class="figure-talk"><a href="files/talks/from-points-to-curves-dubrovnik-2026.pdf">From Points to Curves · Dubrovnik 2026 slides (PDF)</a></p>
+        <div class="curve-details">
+          <table class="moment-comparison" aria-label="Coordinate-square means along the curve and on the sphere">
+            <thead>
+              <tr><th scope="col">Mean</th><th scope="col"><i>x</i>²</th><th scope="col"><i>y</i>²</th><th scope="col"><i>z</i>²</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Curve ≈</th>
+                <td><output for="curve-parameter" aria-live="off">0.3333</output></td>
+                <td><output for="curve-parameter" aria-live="off">0.3333</output></td>
+                <td><output for="curve-parameter" aria-live="off">0.3333</output></td>
+              </tr>
+              <tr><th scope="row">Sphere</th><td>⅓</td><td>⅓</td><td>⅓</td></tr>
+            </tbody>
+          </table>
+          <p class="figure-talk"><a href="files/talks/from-points-to-curves-dubrovnik-2026.pdf">From Points to Curves · Dubrovnik 2026 slides (PDF)</a></p>
+        </div>
       </figcaption>
     </figure>
   </section>
