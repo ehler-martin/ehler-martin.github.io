@@ -133,6 +133,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .thesis-groups dt{border-top:1px solid var(--line);padding-top:10px;font:470 clamp(17px,1.3vw,20px)/1.2 var(--serif)}
 .thesis-groups dd{margin:4px 0 12px;max-width:65ch;color:var(--muted)}
 .thesis-groups dd:last-child{margin-bottom:0}
+.completed-theses{margin-top:2.5rem;max-width:70rem;color:var(--muted)}
+.completed-theses h2{font-size:1.125rem;letter-spacing:-.02em}
+.completed-theses ul{list-style:none;padding:0;margin:.5rem 0 0;font-size:.9375rem;line-height:1.45}
+.completed-theses li{display:grid;grid-template-columns:4ch 10rem minmax(0,1fr);column-gap:1.25rem;align-items:baseline;padding:.25rem 0}
+.completed-theses time{font-variant-numeric:tabular-nums}
+@media(max-width:42rem){
+  .completed-theses li{grid-template-columns:4ch minmax(0,1fr);gap:.15rem 1rem}
+  .completed-theses a{grid-column:2;overflow-wrap:anywhere}
+}
 .thesis-invitation{max-width:72ch;margin-top:2rem}
 .contact-block{border-top:1px solid var(--line);padding-block:40px 44px;display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:28px;align-items:center}
 .contact-identity h2{font-size:36px;letter-spacing:-.045em;margin-bottom:8px}
