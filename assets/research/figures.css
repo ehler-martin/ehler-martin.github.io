@@ -17,6 +17,7 @@
   border-radius: 4px;
   background: #f8f8f2;
 }
+#tennis-ball-curve .research-box { background: var(--sage); }
 .research-figure [hidden] { display: none !important; }
 .projection-box :is(canvas, img), .oct-panels img, #tennis-ball-curve video {
   display: block;
