@@ -37,8 +37,8 @@ assets/journey.css         Map and city label styles
 assets/publications.css    Publication list and explorer styles
 
 To maintain the bibliography, edit editing/publications.json in a text editor.
-To feature a linked journal article under a research interest, put the topic page's
-filename without .html in the record's "selected_for" list (e.g. "approximation-theory").
+The five research topics have short reading lists in editing/research_topics.json.
+For each topic, list the journal articles' URLs from publications.json in display order.
 Copy an existing record to add a paper. To update the static HTML and collaborator counts, run
 the following from this folder with Python 3.8 or later:
 

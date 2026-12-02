@@ -95,14 +95,9 @@ def main():
     here = Path(__file__).resolve().parent
     rows = json.loads((here / "publications.json").read_text(encoding="utf-8"))
     papers_by_heading = defaultdict(list)
-    topic_pages = (
-        "numerical-harmonic-analysis",
-        "mathematical-foundations-of-data-science",
-        "approximation-theory",
-        "t-design-curves",
-        "biomedical-data-analysis",
-    )
-    selected_papers = {topic: [] for topic in topic_pages}
+    topic_pages = json.loads((here / "research_topics.json").read_text(encoding="utf-8"))
+    selected_urls = {url for urls in topic_pages.values() for url in urls}
+    selected_papers = {}
     collaborators = {}
     counts = Counter()
     order = {"Journal article": 0, "Conference paper": 1}
@@ -144,10 +139,10 @@ def main():
               <span class="pub-byline">{', '.join(byline)}</span> · <span class="pub-venue">{escape(row['venue'])}</span></p>
           </li>"""
         papers_by_heading[heading].append(item)
-        for topic in row.get("selected_for", []):
-            if row["type"] != "Journal article" or not url:
-                raise ValueError(f"Expected a linked journal article for {topic}: {row['title']}")
-            selected_papers[topic].append(
+        if url in selected_urls:
+            if row["type"] != "Journal article":
+                raise ValueError(f"Expected a journal article for {url}")
+            selected_papers[url] = (
                 f'<li><a href="{escape(url, quote=True)}">{escape(row["title"])}</a>\n'
                 f'  <p class="pub-citation">{", ".join(byline)} ({year}) · '
                 f'{escape(row["venue"])}</p></li>'
@@ -169,8 +164,8 @@ def main():
       {'' if rows else '<p>No publications listed.</p>'}
     </div>"""
     write_bibliography(here.parent / "publications.html", html)
-    for topic, papers in selected_papers.items():
-        items = "\n".join(papers)
+    for topic, urls in topic_pages.items():
+        items = "\n".join(selected_papers[url] for url in urls)
         write_bibliography(here.parent / f"{topic}.html", f'<ul class="topic-papers">\n{items}\n</ul>')
 
 

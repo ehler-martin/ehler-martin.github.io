@@ -75,9 +75,6 @@
     "topics": [
       "geometry",
       "harmonic"
-    ],
-    "selected_for": [
-      "t-design-curves"
     ]
   },
   {
@@ -89,9 +86,6 @@
     "type": "Journal article",
     "topics": [
       "harmonic"
-    ],
-    "selected_for": [
-      "numerical-harmonic-analysis"
     ]
   },
   {
@@ -117,9 +111,6 @@
     "topics": [
       "harmonic",
       "learning"
-    ],
-    "selected_for": [
-      "mathematical-foundations-of-data-science"
     ]
   },
   {
@@ -200,9 +191,6 @@
     "type": "Journal article",
     "topics": [
       "learning"
-    ],
-    "selected_for": [
-      "mathematical-foundations-of-data-science"
     ]
   },
   {
@@ -215,9 +203,6 @@
     "topics": [
       "geometry",
       "harmonic"
-    ],
-    "selected_for": [
-      "numerical-harmonic-analysis"
     ]
   },
   {
@@ -253,9 +238,6 @@
     "type": "Journal article",
     "topics": [
       "geometry"
-    ],
-    "selected_for": [
-      "t-design-curves"
     ]
   },
   {
@@ -295,10 +277,7 @@
     "year": 2021,
     "venue": "Foundations of Computational Mathematics, 21(6), 1595–1642",
     "url": "https://doi.org/10.1007/s10208-021-09491-2",
-    "type": "Journal article",
-    "selected_for": [
-      "approximation-theory"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Orthogonal projections for image quality analyses applied to MRI",
@@ -370,10 +349,7 @@
     "year": 2018,
     "venue": "Journal of Approximation Theory, 225, 41–57",
     "url": "https://doi.org/10.1016/j.jat.2017.09.001",
-    "type": "Journal article",
-    "selected_for": [
-      "approximation-theory"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "From low- to high-dimensional moments without magic",
@@ -381,10 +357,7 @@
     "year": 2018,
     "venue": "Journal of Theoretical Probability, 31(4), 2167–2193",
     "url": "https://doi.org/10.1007/s10959-017-0785-x",
-    "type": "Journal article",
-    "selected_for": [
-      "mathematical-foundations-of-data-science"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Supervised learning and dimension reduction techniques for quantification of retinal fluid in optical coherence tomography images",
@@ -512,10 +485,7 @@
     "year": 2013,
     "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 35(5), 1274–1280",
     "url": "https://doi.org/10.1109/tpami.2012.270",
-    "type": "Journal article",
-    "selected_for": [
-      "biomedical-data-analysis"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Tight p-fusion frames",
@@ -579,10 +549,7 @@
     "year": 2012,
     "venue": "Journal of Computational Biology, 19(11), 1251–1264",
     "url": "https://doi.org/10.1089/cmb.2012.0187",
-    "type": "Journal article",
-    "selected_for": [
-      "biomedical-data-analysis"
-    ]
+    "type": "Journal article"
   },
   {
     "title": "Sparse endmember extraction and demixing",
