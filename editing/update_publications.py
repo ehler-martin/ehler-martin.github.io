@@ -108,15 +108,11 @@ def main():
     for row in sorted(rows, key=publication_order):
         names = author_names(row)
         keys = []
-        byline = []
         for name in names:
-            if owns_page(name):
-                byline.append(f'<strong>{escape(name)}</strong>')
-            else:
+            if not owns_page(name):
                 key = author_key(name)
                 keys.append(key)
                 collaborators[key] = name
-                byline.append(escape(name))
         counts.update(set(keys))
         url = row.get("url") or ""
         if url and urlparse(url).scheme != "https":
@@ -136,12 +132,16 @@ def main():
           <li class="pub-record" data-collaborators="{' '.join(keys)}">
             <h3>{title}</h3>
             <p class="pub-citation"><span class="pub-kind">{escape(label)}</span> ·
-              <span class="pub-byline">{', '.join(byline)}</span> · <span class="pub-venue">{escape(row['venue'])}</span></p>
+              <span class="pub-byline">{', '.join(map(escape, names))}</span> · <span class="pub-venue">{escape(row['venue'])}</span></p>
           </li>"""
         papers_by_heading[heading].append(item)
         if url in selected_urls:
             if row["type"] != "Journal article":
                 raise ValueError(f"Expected a journal article for {url}")
+            byline = [
+                f'<strong>{escape(name)}</strong>' if owns_page(name) else escape(name)
+                for name in names
+            ]
             selected_papers[url] = (
                 int(year),
                 f'<li><a href="{escape(url, quote=True)}">{escape(row["title"])}</a>\n'

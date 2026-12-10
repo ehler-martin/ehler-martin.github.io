@@ -167,7 +167,6 @@
 .pub-external svg { width: 0.52em; height: 0.52em; }
 .pub-citation { display: inline; margin: 0; color: var(--muted); font: 0.875rem/1.35 var(--sans); }
 .pub-byline { color: var(--ink); }
-.pub-byline strong { font-weight: 600; }
 .publication-archive :is(button, a, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 720px) {
   .pub-network { grid-template-columns: 1fr; }
