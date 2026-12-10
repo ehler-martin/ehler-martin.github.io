@@ -1,5 +1,17 @@
 [
   {
+    "title": "Uniform Error Bounds for Finite Discrete Short-Time Fourier Transform Computations",
+    "authors": "M. Ehler, K. Gröchenig, A. Klotz",
+    "year": 2026,
+    "venue": "arXiv:2612.13958",
+    "url": "https://arxiv.org/abs/2612.13958",
+    "type": "Preprint",
+    "topics": [
+      "harmonic",
+      "signals"
+    ]
+  },
+  {
     "title": "Optimal asymptotic bounds for design curves on manifolds",
     "authors": "M. Ehler",
     "year": 2026,
