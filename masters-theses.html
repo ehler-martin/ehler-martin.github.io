@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#faf9f5">
   <title>Master’s thesis topics | Martin Ehler</title>
   <link rel="icon" type="image/png" href="assets/mark.png">
-  <link rel="stylesheet" href="assets/site.css?v=lean-example">
-  <script defer src="assets/lean-example.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=eigenvectors">
+  <script defer src="assets/lean-example.js?v=eigenvectors"></script>
 </head>
 <body class="thesis-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,22 +53,35 @@
           <dd>Choose a textbook theorem or short research paper and formalize its proof in Lean. Compare AI-assisted formalizations with versions written by hand. Trace the key steps of each original argument through both versions and identify where either takes a different route. Verify the formal proofs with independent proof checkers.
             <details class="lean-example" id="lean-example">
               <summary>Try a short proof in Lean</summary>
-              <h3>Every involution is injective</h3>
-              <p>Suppose <i>f</i> undoes itself, like a reflection. If <i>f</i>(<i>x</i>) = <i>f</i>(<i>y</i>), apply <i>f</i> again to get</p>
-              <p class="lean-equation"><i>x</i> = <i>f</i>(<i>f</i>(<i>x</i>)) = <i>f</i>(<i>f</i>(<i>y</i>)) = <i>y</i>.</p>
-              <textarea id="lean-proof" aria-label="Editable Lean proof" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7" wrap="off">theorem mirror {α} (f : α → α)
-  (h : ∀ x, f (f x) = x) {x y}
-  (e : f x = f y) : x = y := by
-  calc
-    x = f (f x) := (h x).symm
-    _ = f (f y) := congrArg f e
-    _ = y := h y</textarea>
-              <p class="lean-challenge">Try deleting <code>.symm</code> on line 5. Which way should the equality go?</p>
+              <h3>Orthogonality of eigenvectors</h3>
+              <p>Let <i>A</i> be a real symmetric matrix. Eigenvectors <i>x</i> and <i>y</i> with distinct eigenvalues <i>a</i> and <i>b</i> are orthogonal.</p>
+              <label class="lean-label" for="lean-theorem">Theorem in Lean</label>
+              <textarea id="lean-theorem" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">theorem eigen_ortho {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ)
+    (x y : Fin n → ℝ) (a b : ℝ)
+    (hs : Aᵀ = A) (hab : a ≠ b)
+    (hx : A *ᵥ x = a • x)
+    (hy : A *ᵥ y = b • y) :
+    x ⬝ᵥ y = 0</textarea>
+              <p class="lean-equation"><span><i>a</i>⟨<i>x</i>, <i>y</i>⟩ = ⟨<i>Ax</i>, <i>y</i>⟩</span> <span>= ⟨<i>x</i>, <i>Ay</i>⟩ = <i>b</i>⟨<i>x</i>, <i>y</i>⟩.</span></p>
+              <p>Since <i>a</i> ≠ <i>b</i>, it follows that ⟨<i>x</i>, <i>y</i>⟩ = 0.</p>
+              <div class="lean-label">
+                <label for="lean-proof">Proof in Lean</label>
+                <span class="lean-verified" hidden>Verified in Lean 4</span>
+              </div>
+              <textarea id="lean-proof" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">by
+  have h : a * (x ⬝ᵥ y) = b * (x ⬝ᵥ y) := calc
+    _ = (A *ᵥ x) ⬝ᵥ y := by simp [hx]
+    _ = x ⬝ᵥ (A *ᵥ y) := by
+      rw [dotProduct_mulVec, ← mulVec_transpose, hs]
+    _ = _ := by simp [hy]
+  exact (mul_eq_mul_right_iff.mp h).resolve_left hab</textarea>
+              <p class="lean-challenge">Try removing <code>hs</code> from the list in <code>rw</code>. Which equality is left to prove?</p>
               <div class="lean-actions" hidden>
                 <a class="button" target="_blank" rel="noopener noreferrer" aria-label="Check in Lean Playground (opens in a new tab)">Check in Lean</a>
-                <button type="button" disabled>Reset proof</button>
+                <button type="button" disabled>Reset example</button>
               </div>
-              <noscript><p>Paste the proof into the <a href="https://live.lean-lang.org/">Lean Playground</a> to check it.</p></noscript>
+              <noscript><p>In the <a href="https://live.lean-lang.org/">Lean Playground</a>, start with <code>import Mathlib</code> and <code>open Matrix</code> on separate lines. Join the theorem and proof with <code> := </code>.</p></noscript>
             </details>
           </dd>
         </dl>
