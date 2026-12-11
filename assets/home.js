@@ -149,8 +149,10 @@
     slider.value = value;
     figure.dataset.atDesign = String(a === design);
     const means = sums.map(sum => {
-      const mean = (sum / totalSpeed).toFixed(4);
-      return mean === "-0.0000" ? "0.0000" : mean;
+      const mean = sum / totalSpeed;
+      if (Math.abs(mean) < Number.EPSILON) return "0";
+      const rounded = mean.toFixed(4);
+      return rounded === "-0.0000" ? "0.0000" : rounded;
     });
     curveMoments.forEach((output, i) => {
       if (output.value !== means[i]) output.value = means[i];
@@ -209,7 +211,7 @@
     slider.setAttribute("aria-describedby", `design-note-${k}`);
     showDesign.textContent = `Show ${k}-design`;
     if (!ctx) {
-      curveMoments[3].value = k === 2 ? "0.0516" : "0.0000";
+      curveMoments[3].value = k === 2 ? "0.0516" : "0";
       poster.src = "assets/" + family.poster;
       poster.alt = `${family.title} at the spherical ${k}-design parameter, approximately ${rounded}. Its far side is dashed.`;
       return;
@@ -274,6 +276,8 @@
   for (const button of choices.querySelectorAll("button")) {
     button.addEventListener("click", () => selectView(button));
   }
-  selectView(choices.querySelector(location.hash === "#geometry" ? "[data-view=geometry]" : "[data-degree='2']"));
+  const initialView = location.hash === "#geometry" ? "[data-view=geometry]"
+    : location.hash === "#design-3" ? "#design-3" : "[data-degree='2']";
+  selectView(choices.querySelector(initialView));
   choices.hidden = false;
 })();

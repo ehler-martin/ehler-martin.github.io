@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css?v=curve-means">
   
-  <script defer src="assets/home.js?v=curve-means"></script>
+  <script defer src="assets/home.js?v=curve-symmetry"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
         </span>
         <div class="curve-choices" role="group" aria-label="Choose a mathematical view" hidden>
           <button type="button" data-degree="2" aria-pressed="true">2-design</button>
-          <button type="button" data-degree="3" aria-pressed="false">3-design</button>
+          <button type="button" id="design-3" data-degree="3" aria-pressed="false">3-design</button>
           <button type="button" data-view="geometry" aria-pressed="false">Lines &amp; planes</button>
         </div>
       </div>
@@ -99,7 +99,7 @@
         <div data-caption="3" inert>
           <div class="caption-heading sampling-caption"><span class="figure-caption-text" id="curve-title-3">Spherical curve</span>
             <a class="curve-source" href="https://doi.org/10.1017/fms.2023.106">Ehler &amp; Gröchenig (2023)</a></div>
-          <p id="design-note-3">At <i>a</i><sub>3</sub> ≈ 0.7660, arc-length averages along the curve equal spherical averages for every polynomial of degree at most three.</p>
+          <p id="design-note-3">For every <i>a</i>, opposite points make the mean of <i>xyz</i> exactly zero. At <i>a</i><sub>3</sub> ≈ 0.7660, the curve and sphere have the same averages for all polynomials of degree at most three.</p>
         </div>
         <div class="geometry-description" data-caption="geometry" inert>
           <div class="caption-heading"><span class="figure-caption-text">Six lines, six planes</span>
