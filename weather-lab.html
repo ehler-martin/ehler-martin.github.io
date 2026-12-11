@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="A guided Julia experiment connecting Vienna weather observations, visualization, least squares, interpolation and a numerical PDE.">
+  <title>Vienna weather lab · Julia | Martin Ehler</title>
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/julia-snippets.css">
+  <link rel="stylesheet" href="assets/weather-lab.css">
+  <script defer src="assets/julia-session.js"></script>
+  <script defer src="assets/weather-lab.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a> <a href="academic-journey.html">Academic journey</a> <a href="publications.html">Publications</a>
+        <a href="teaching-evaluations.html">Teaching evaluations</a>
+        <a href="julia-snippets.html">Julia snippets</a>
+        <a class="contact-nav" href="index.html#contact">Contact <span class="link-arrow arrow-down" aria-hidden="true"></span></a>
+      </nav>
+      <img class="masthead-logo" src="assets/university-of-vienna.png" width="2000" height="1000" alt="University of Vienna">
+    </div>
+  </header>
+  <main id="main" class="wrap weather-page" tabindex="-1">
+    <header class="weather-intro">
+      <p class="kicker kicker-line">One real dataset · several mathematical tools</p>
+      <h1>A summer day in Vienna</h1>
+      <p>Follow actual temperatures from eight stations. Press <strong>Execute</strong> to watch Julia collect, visualize and model the same observations. The short explanations between cells connect each calculation to the mathematics.</p>
+      <div class="weather-facts"><span>14 July 2025</span><span>06:00–18:00 UTC</span><span>8 stations</span><span>104 readings</span></div>
+      <div id="julia-session-status" role="status" aria-atomic="true"></div>
+    </header>
+    <div class="weather-layout">
+      <aside class="weather-guide">
+        <p class="guide-heading">Experiment</p>
+        <nav aria-label="Experiment stages">
+          <a href="#collect">01 · Collect</a>
+          <a href="#visualize">02 · Visualize</a>
+          <a href="#fit">03 · Fit a pattern</a>
+          <a href="#interpolate">04 · Hide a station</a>
+          <a href="#evolve">05 · Evolve a PDE</a>
+        </nav>
+        <p>Julia runs in the same Binder session used by the <a href="julia-snippets.html">book snippets</a>. Run the cells in order. The first launch may take a few minutes; outputs appear below each cell.</p>
+        <p>Data: <a href="https://data.hub.geosphere.at/en/dataset/klima-v2-1h">GeoSphere Austria, hourly station data</a>, CC BY 4.0. <a href="data/weather-2025-07-14.csv" download>Download the fixed CSV snapshot</a>.</p>
+      </aside>
+      <div class="weather-stages">
+        <section class="lab-stage" id="collect" data-stage="0" aria-labelledby="collect-title">
+          <p class="stage-number">01 / DATA &amp; MEASUREMENT</p><h2 id="collect-title">Collect the observations</h2>
+          <p>Julia requests temperature at 2 m height and its quality flag from GeoSphere Austria. If that service is unavailable, the cell reads the identical dated snapshot stored with this website. The selected date stays fixed so the later comparisons are reproducible.</p>
+          <div class="julia-cell"><label for="code-collect" class="code-label">Julia · fetch and parse</label><textarea id="code-collect" class="snippet-source" readonly spellcheck="false" wrap="off" rows="12"></textarea><div class="cell-actions"><button class="execute" type="button">Execute</button><button class="edit-code" type="button">Edit code</button><button class="restore" type="button" hidden>Restore original</button></div><div class="cell-result" hidden><p class="result-label">Output</p><div class="snippet-output" role="status" aria-live="polite"></div></div></div>
+          <p class="after-cell">Before fitting anything, check the number of records and their units. An observation is a measured value at a particular station and time.</p>
+        </section>
+        <section class="lab-stage" id="visualize" data-stage="1" aria-labelledby="visualize-title">
+          <p class="stage-number">02 / FUNCTIONS &amp; VISUALIZATION</p><h2 id="visualize-title">See the day as a curve</h2>
+          <p>Plot the temperature in central Vienna against time. The dots are measurements; the line connects them to reveal the day's shape. Connecting dots is a visualization choice, not a physical law between observations.</p>
+          <div class="math-note">Data as a function on sampled times: <span>T(tᵢ) = yᵢ</span></div>
+          <div class="julia-cell"><label for="code-visualize" class="code-label">Julia · measured time series</label><textarea id="code-visualize" class="snippet-source" readonly spellcheck="false" wrap="off" rows="9"></textarea><div class="cell-actions"><button class="execute" type="button" disabled>Execute</button><button class="edit-code" type="button">Edit code</button><button class="restore" type="button" hidden>Restore original</button></div><div class="cell-result" hidden><p class="result-label">Output</p><div class="snippet-output" role="status" aria-live="polite"></div></div></div>
+        </section>
+        <section class="lab-stage" id="fit" data-stage="2" aria-labelledby="fit-title">
+          <p class="stage-number">03 / LINEAR ALGEBRA</p><h2 id="fit-title">Fit a daily pattern</h2>
+          <p>A quadratic is linear in its three unknown coefficients. Julia solves a least squares problem, then plots the fitted curve beside the observations. The residual measures how far this descriptive curve misses the readings.</p>
+          <div class="math-note"><span>min<sub>β</sub> ‖Xβ − y‖²</span> where each row of <span>X</span> is <span>(1, t, t²)</span>.</div>
+          <div class="julia-cell"><label for="code-fit" class="code-label">Julia · least squares</label><textarea id="code-fit" class="snippet-source" readonly spellcheck="false" wrap="off" rows="11"></textarea><div class="cell-actions"><button class="execute" type="button" disabled>Execute</button><button class="edit-code" type="button">Edit code</button><button class="restore" type="button" hidden>Restore original</button></div><div class="cell-result" hidden><p class="result-label">Output</p><div class="snippet-output" role="status" aria-live="polite"></div></div></div>
+          <p class="after-cell">A small residual does not make the fitted curve a forecast for the next day.</p>
+        </section>
+        <section class="lab-stage" id="interpolate" data-stage="3" aria-labelledby="interpolate-title">
+          <p class="stage-number">04 / NUMERICAL INTERPOLATION</p><h2 id="interpolate-title">Hide a station and estimate it</h2>
+          <p>Remove one station from the calculation. Nearby stations influence an inverse distance estimate; a second estimate fits a plane in east–west and north–south coordinates. Julia then reveals the hidden reading to test both errors.</p>
+          <div class="math-note"><span>T̂(x) = [Σ Tᵢ / d(x,xᵢ)²] / [Σ 1 / d(x,xᵢ)²]</span></div>
+          <div class="weather-controls"><label for="weather-hidden">Hidden station <select id="weather-hidden"><option value="5925">Innere Stadt</option><option value="105">Hohe Warte</option><option value="106">Mariabrunn</option><option value="107">Unterlaa</option><option value="4115">Stammersdorf</option><option value="5802">Jubiläumswarte</option><option value="5935">Donaufeld</option><option value="5972">Groß-Enzersdorf</option></select></label><label for="weather-hour">Hour (UTC) <select id="weather-hour"><option value="6">06:00</option><option value="9">09:00</option><option value="12" selected>12:00</option><option value="15">15:00</option><option value="18">18:00</option></select></label></div>
+          <div class="julia-cell"><label for="code-interpolate" class="code-label">Julia · holdout test</label><textarea id="code-interpolate" class="snippet-source" readonly spellcheck="false" wrap="off" rows="17"></textarea><div class="cell-actions"><button class="execute" type="button" disabled>Execute</button><button class="edit-code" type="button">Edit code</button><button class="restore" type="button" hidden>Restore original</button></div><div class="cell-result" hidden><p class="result-label">Output</p><div class="snippet-output" role="status" aria-live="polite"></div></div></div>
+        </section>
+        <section class="lab-stage" id="evolve" data-stage="4" aria-labelledby="evolve-title">
+          <p class="stage-number">05 / PDE &amp; NUMERICAL STABILITY</p><h2 id="evolve-title">Let a simple model evolve</h2>
+          <p>Interpolate the 06:00 measurements along an east–west line, then step a one-dimensional diffusion model with uniform heating forward to noon. Change the parameters and run it again. Black points in the plot are real noon observations.</p>
+          <div class="math-note"><span>∂T/∂t = κ ∂²T/∂x² + q</span><br>Explicit time stepping requires <span>Δt ≤ Δx²/(2κ)</span> for κ &gt; 0.</div>
+          <div class="weather-controls"><label for="weather-kappa">Diffusion κ (km²/h) <input id="weather-kappa" type="range" min="0" max="3" step="0.1" value="0.6"><output id="value-kappa">0.6</output></label><label for="weather-heating">Heating q (°C/h) <input id="weather-heating" type="range" min="0" max="2" step="0.1" value="1.2"><output id="value-heating">1.2</output></label><label for="weather-dt">Time step Δt (minutes) <input id="weather-dt" type="range" min="2" max="90" step="2" value="10"><output id="value-dt">10</output></label></div>
+          <div class="julia-cell"><label for="code-evolve" class="code-label">Julia · finite difference model</label><textarea id="code-evolve" class="snippet-source" readonly spellcheck="false" wrap="off" rows="25"></textarea><div class="cell-actions"><button class="execute" type="button" disabled>Execute</button><button class="edit-code" type="button">Edit code</button><button class="restore" type="button" hidden>Restore original</button></div><div class="cell-result" hidden><p class="result-label">Output</p><div class="snippet-output" role="status" aria-live="polite"></div></div></div>
+          <p class="after-cell"><strong>Model boundary:</strong> this one-dimensional equation is deliberately simplified. Terrain, solar radiation, changing winds and three-dimensional transport are omitted. Use the disagreement with observations to discuss what a serious weather model would need.</p>
+        </section>
+        <section class="weather-questions"><h2>Questions for discussion</h2><ol><li>What does a least squares residual measure, and what cannot it establish?</li><li>Which station is most difficult to estimate from the others? Why?</li><li>What happens as the numerical time step crosses the explicit stability bound?</li><li>Which physical mechanisms are absent from our PDE?</li></ol></section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Martin Ehler</span></div></footer>
+</body>
+</html>

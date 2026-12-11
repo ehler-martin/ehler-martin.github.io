@@ -1,0 +1,37 @@
+.weather-intro{padding:clamp(2.5rem,5vw,4.5rem) 0 2.4rem;border-bottom:1px solid var(--line)}
+.weather-intro h1{font-size:var(--page-title-size);letter-spacing:-.055em;margin:.8rem 0}
+.weather-intro>p:not(.kicker){max-width:70ch;font-size:clamp(1rem,1.3vw,1.17rem);color:var(--muted)}
+.weather-facts{display:flex;flex-wrap:wrap;gap:.45rem 1.35rem;margin-top:1.55rem;font:.81rem var(--mono);color:var(--muted)}
+.weather-facts span{padding:.35rem 0;border-top:1px solid var(--line)}
+.weather-layout{display:grid;grid-template-columns:16.5rem minmax(0,1fr);gap:clamp(2rem,4vw,4rem);padding:2.7rem 0 5rem}
+.weather-guide{align-self:start;position:sticky;top:2rem;color:var(--muted);font-size:.94rem;line-height:1.55}
+.weather-guide nav{display:grid;gap:.4rem;border-block:1px solid var(--line);padding:1rem 0}
+.weather-guide nav a{color:var(--ink);text-decoration:none;padding:.25rem .4rem;border-radius:3px}
+.weather-guide nav a:hover,.weather-guide nav a:focus-visible{background:#e8ede5;text-decoration:underline}
+.guide-heading,.stage-number,.code-label{font:.76rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.weather-guide p:not(.guide-heading){margin-top:1.3rem}
+.weather-stages{min-width:0;max-width:55rem}
+.lab-stage{scroll-margin-top:2rem;padding:0 0 3.2rem;border-bottom:1px solid var(--line)}
+.lab-stage+.lab-stage{padding-top:3rem}
+.stage-number{margin:0 0:.7rem}
+.lab-stage h2,.weather-questions h2{font-size:clamp(1.7rem,2.7vw,2.65rem);letter-spacing:-.042em;margin:.25rem 0 .75rem}
+.lab-stage>p:not(.stage-number),.weather-questions{max-width:70ch;line-height:1.65;color:var(--muted)}
+.lab-stage .after-cell{margin:1rem 0 0;font-size:.95rem}
+.math-note{background:#ebf0e9;border-left:3px solid #6e9575;margin:1.35rem 0;padding:.85rem 1.1rem;line-height:1.6;color:#415345}
+.math-note span{font-family:Georgia,serif;font-size:1.13em;color:#283e30}
+.lab-stage .julia-cell{margin-top:1.2rem}
+.code-label{display:block;padding:.8rem 1rem .1rem;color:#425748}
+.weather-page .snippet-source{font-size:.91rem;line-height:1.48;min-height:8rem;background:#f0f2ea}
+.weather-page .snippet-source[readonly]{cursor:default}
+.weather-page .snippet-output{max-height:34rem}
+.weather-page .snippet-output img{max-height:32rem;object-fit:contain}
+.weather-page .edit-code{font-size:.9rem;background:none;border:0;text-decoration:underline;text-underline-offset:.2em;color:var(--ink)}
+.weather-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;background:#f0f2ea;padding:1rem 1.1rem;border-radius:4px;margin:1rem 0}
+.weather-controls label{display:grid;gap:.45rem;min-width:10rem;font-size:.92rem;font-weight:600;color:#3e5341}
+.weather-controls select{font:inherit;border:1px solid #aebbad;background:#fff;padding:.45rem .6rem;color:var(--ink);border-radius:3px}
+.weather-controls input[type=range]{width:100%;accent-color:#3c6b50}
+.weather-controls output{font:1rem var(--mono);font-weight:500}
+.weather-questions{padding-top:2.5rem}
+.weather-questions li{margin:.65rem 0}
+@media(max-width:55rem){.weather-layout{grid-template-columns:1fr;gap:1.3rem;padding-top:1.7rem}.weather-guide{position:static}.weather-guide nav{display:flex;flex-wrap:wrap;gap:.15rem .65rem}.weather-guide nav a{font-size:.9rem}.lab-stage+.lab-stage{padding-top:2.4rem}}
+@media print{.weather-guide,.cell-actions,.weather-controls{display:none}.weather-layout{display:block}.lab-stage{break-inside:avoid}}
