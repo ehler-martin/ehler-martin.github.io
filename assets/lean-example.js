@@ -27,7 +27,7 @@ updateProofLink();
 actions.hidden = false;
 
 function revealExample() {
-  if (location.hash === "#lean-example" || location.hash === "#monotone-convergence") example.open = true;
+  if (location.hash === "#lean-example") example.open = true;
 }
 window.addEventListener("hashchange", revealExample);
 revealExample();

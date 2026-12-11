@@ -138,16 +138,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .thesis-groups dt{border-top:1px solid var(--line);padding-top:10px;font:470 clamp(17px,1.3vw,20px)/1.2 var(--serif)}
 .thesis-groups dd{margin:4px 0 12px;max-width:65ch;color:var(--muted)}
 .thesis-groups dd:last-child{margin-bottom:0}
-.lean-statement,.lean-setup pre{margin:.75rem 0 0;padding:.75rem 1rem;border-radius:3px;background:var(--sage);color:var(--ink);font:.875rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.lean-statement code,.lean-setup pre code{font:inherit}
-.lean-statement code span{color:var(--accent);font-weight:600}
+.lean-setup pre{margin:.4rem 0 0;padding:.75rem 1rem;border-radius:3px;background:var(--sage);color:var(--ink);font:.875rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.lean-setup pre code{font:inherit}
 .lean-example{margin-top:.75rem}
 .lean-example summary{width:fit-content;color:var(--accent);font-weight:550;cursor:pointer}
 .lean-example[open]>summary{margin-bottom:.55rem}
 .lean-notation{margin-top:.45rem;font-size:.9375rem}
 .lean-notation code{white-space:nowrap;color:var(--ink);font:.875rem var(--mono)}
 .lean-setup{margin-top:.45rem;font-size:.9375rem}
-.lean-setup pre{margin-top:.4rem}
 .lean-label{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .75rem;margin:.9rem 0 .35rem;font-size:.9375rem;font-weight:600;color:var(--ink)}
 .lean-verified{font-size:.875rem;font-weight:500;color:#3c6041}
 .lean-verified::before{content:"✓";margin-right:.3rem}
