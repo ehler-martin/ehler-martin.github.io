@@ -118,7 +118,7 @@
     const b = 1 - a;
     const height = 2 * Math.sqrt(a * b);
     const n = 2 * degree - 1;
-    const sums = [0, 0, 0];
+    const sums = [0, 0, 0, 0];
     let totalSpeed = 0;
     const points = harmonics.map(([cosT, sinT, cosN, sinN, sinK, cosK]) => {
       const x = a * cosT + b * cosN, y = a * sinT - b * sinN, z = height * sinK;
@@ -127,6 +127,7 @@
       sums[0] += x * x * speed;
       sums[1] += y * y * speed;
       sums[2] += z * z * speed;
+      sums[3] += x * y * z * speed;
       totalSpeed += speed;
       return project(x, y, z);
     });
@@ -147,12 +148,15 @@
     readout.textContent = value;
     slider.value = value;
     figure.dataset.atDesign = String(a === design);
-    const means = sums.map(sum => (sum / totalSpeed).toFixed(4));
+    const means = sums.map(sum => {
+      const mean = (sum / totalSpeed).toFixed(4);
+      return mean === "-0.0000" ? "0.0000" : mean;
+    });
     curveMoments.forEach((output, i) => {
       if (output.value !== means[i]) output.value = means[i];
     });
     const valueText = a === design ? `${value}, spherical ${degree}-design` : value;
-    slider.setAttribute("aria-valuetext", `${valueText}, arc-length means: x squared ${means[0]}, y squared ${means[1]}, z squared ${means[2]}, sphere means one third each`);
+    slider.setAttribute("aria-valuetext", `${valueText}, arc-length means: x squared ${means[0]}, y squared ${means[1]}, z squared ${means[2]}, x times y times z ${means[3]}. Sphere means: one third for each square and zero for the product.`);
   }
 
   function animate(time) {
@@ -205,6 +209,7 @@
     slider.setAttribute("aria-describedby", `design-note-${k}`);
     showDesign.textContent = `Show ${k}-design`;
     if (!ctx) {
+      curveMoments[3].value = k === 2 ? "0.0516" : "0.0000";
       poster.src = "assets/" + family.poster;
       poster.alt = `${family.title} at the spherical ${k}-design parameter, approximately ${rounded}. Its far side is dashed.`;
       return;
