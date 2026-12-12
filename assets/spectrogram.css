@@ -30,8 +30,9 @@
   font-weight: 550;
   cursor: pointer;
 }
-.spectrogram-examples details + details { margin-top: .35rem; }
-.spectrogram-examples details[open] { padding-bottom: .8rem; }
+.spectrogram-examples > details[open] { padding-bottom: .8rem; }
+#spectrogram-math { margin-top: .55rem; }
+#spectrogram-math > summary { font-size: .9375rem; }
 .spectrogram-examples details[open] > summary { margin-bottom: .55rem; }
 .spectrogram-examples details > p { max-width: 82ch; }
 .spectrogram-examples math { color: var(--ink); }
@@ -39,8 +40,10 @@
   font-size: clamp(1rem, 3.9cqi, 1.25rem);
   margin: 1rem 0;
   max-width: 100%;
-  overflow-x: auto;
   padding: .2rem 0;
+}
+@container (max-width: 24rem) {
+  .spectrogram-examples math[display="block"] { overflow-x: auto; }
 }
 .window-formulas {
   display: grid;
