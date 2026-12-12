@@ -8,7 +8,9 @@
   <title>Master’s thesis topics | Martin Ehler</title>
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css?v=wide-lean">
+  <link rel="stylesheet" href="assets/spectrogram.css">
   <script defer src="assets/lean-example.js?v=eigen-cancellation"></script>
+  <script defer src="assets/spectrogram.js"></script>
 </head>
 <body class="thesis-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,14 +34,98 @@
     </header>
     <div class="thesis-groups">
       <section class="thesis-mathematics" aria-labelledby="thesis-mathematics">
-        <h2 id="thesis-mathematics">Mathematics</h2>
+        <div>
+          <h2 id="thesis-mathematics">Mathematics</h2>
+          <dl>
+            <dt>What are the shortest <i>t</i>-design curves?</dt>
+            <dd>Seek short closed curves whose arc-length averages match spherical averages for all polynomials of degree at most <i>t</i>. Begin with <i>t</i> = 3, then investigate how the shortest attainable length changes at higher degrees.</dd>
+            <dt>Error bounds for finite-precision approximations of continuous models</dt>
+            <dd>Choose your favourite model in time-frequency analysis or beyond. Precisely estimate how computations from discrete finite data under finite precision approximate the underlying continuous model.</dd>
+            <dt id="vibe-coding">Vibe coding live spectrograms (no coding experience needed)</dt>
+            <dd aria-details="spectrogram-math spectrogram-example">Build a live spectrogram with an AI coding assistant. Use Fourier analysis to predict when two tones will merge on screen, then test your prediction.</dd>
+          </dl>
+        </div>
+        <div class="spectrogram-examples">
+          <details id="spectrogram-math">
+            <summary>The mathematics behind the spectrogram</summary>
+            <p>Which frequencies are present at time <i>x</i>? A window <i>φ</i> gives more weight to the part of the signal <i>f</i> near <i>x</i>. Taking the Fourier transform of this weighted signal gives the short-time Fourier transform (STFT).</p>
+            <math display="block" aria-label="V sub phi of f at x, xi equals the integral over the real line of f of t plus x times phi of t times e to the power minus two pi i xi t, with respect to t.">
+              <msub><mi>𝒱</mi><mi>φ</mi></msub><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>ξ</mi><mo>)</mo><mo>=</mo>
+              <msub><mo>∫</mo><mi>ℝ</mi></msub>
+              <mi>f</mi><mo>(</mo><mi>t</mi><mo>+</mo><mi>x</mi><mo>)</mo>
+              <mi>φ</mi><mo>(</mo><mi>t</mi><mo>)</mo>
+              <msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>ξ</mi><mi>t</mi></mrow></msup>
+              <mspace width="0.15em"></mspace><mi>d</mi><mi>t</mi>
+            </math>
+            <p>The spectrogram shows <math><msup><mrow><mo>|</mo><msub><mi>𝒱</mi><mi>φ</mi></msub><mi>f</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>ξ</mi><mo>)</mo><mo>|</mo></mrow><mn>2</mn></msup></math> as a function of time <i>x</i> and frequency <i>ξ</i>. In the experiment below, the time scale <i>u</i> &gt; 0 stretches or compresses either window.</p>
+            <div class="window-formulas">
+              <div>
+                <h3>Hann window</h3>
+                <math display="block" aria-label="Phi H u of t equals one half times one plus the cosine of two pi t over u, for absolute t at most u over two, and zero otherwise.">
+                  <msub><mi>φ</mi><mrow><mi>H</mi><mo>,</mo><mi>u</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                  <mo stretchy="true">{</mo>
+                  <mtable>
+                    <mtr>
+                      <mtd><mfrac><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo>(</mo><mn>2</mn><mi>π</mi><mi>t</mi><mo>/</mo><mi>u</mi><mo>)</mo></mrow><mn>2</mn></mfrac><mo>,</mo></mtd>
+                      <mtd><mo>|</mo><mi>t</mi><mo>|</mo><mo>≤</mo><mi>u</mi><mo>/</mo><mn>2</mn><mo>,</mo></mtd>
+                    </mtr>
+                    <mtr><mtd><mn>0</mn><mo>,</mo></mtd><mtd><mtext>otherwise.</mtext></mtd></mtr>
+                  </mtable>
+                </math>
+                <p>The Hann window tapers to zero at both ends of an interval of length <i>u</i> and vanishes outside it.</p>
+              </div>
+              <div>
+                <h3>Gaussian window</h3>
+                <math display="block" aria-label="Phi G u of t equals e to the power minus pi times the square of t over u.">
+                  <msub><mi>φ</mi><mrow><mi>G</mi><mo>,</mo><mi>u</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo>
+                  <msup><mi>e</mi><mrow><mo>−</mo><mi>π</mi><msup><mrow><mo>(</mo><mi>t</mi><mo>/</mo><mi>u</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></msup>
+                </math>
+                <p>The Gaussian window decays rapidly but never reaches zero. The same scale <i>u</i> gives it a larger width at half height.</p>
+              </div>
+            </div>
+            <p>How accurately can we compute the STFT from finitely many samples? See the <a href="https://arxiv.org/abs/2612.13958">preprint with Karlheinz Gröchenig and Andreas Klotz</a>.</p>
+          </details>
+          <details id="spectrogram-example">
+            <summary>When do two tones merge?</summary>
+            <p>One tone stays at 440 Hz. The other moves closer every second. At what gap do the two bands merge? Predict what will happen when you double the time scale, then try it.</p>
+            <noscript><p>Enable JavaScript to play the tones and change the window.</p></noscript>
+            <div id="tone-windows" hidden>
+              <div class="tone-toolbar">
+                <div class="tone-row">
+                  <button class="button" type="button" data-listen><span>Play 5 seconds</span></button>
+                  <span class="tone-signal">440 Hz + a descending tone</span>
+                </div>
+                <div class="tone-row tone-key">Relative level (dB) <span>−54</span><canvas class="tone-ramp" width="256" height="1" aria-hidden="true"></canvas><span>+6</span></div>
+              </div>
+              <div class="tone-stage">
+                <canvas aria-hidden="true"></canvas>
+                <svg class="tone-scales" role="img" aria-label="Spectrogram with frequency gaps of 80, 40, 20, 10 and 5 Hz in successive seconds."></svg>
+                <div class="tone-tip" role="tooltip" hidden></div>
+              </div>
+              <div class="tone-settings">
+                <div class="tone-options">
+                  <div class="tone-row" role="group" aria-label="Window shape">
+                    <span>Window</span>
+                    <button type="button" data-shape="Hann" aria-pressed="true">Hann</button>
+                    <button type="button" data-shape="Gaussian" aria-pressed="false">Gaussian</button>
+                  </div>
+                  <div class="tone-row" role="group" aria-label="Time scale in milliseconds">
+                    <span>Time scale <i>u</i></span>
+                    <button type="button" data-window="50" aria-pressed="false">50 ms</button>
+                    <button type="button" data-window="100" aria-pressed="true">100 ms</button>
+                    <button type="button" data-window="200" aria-pressed="false">200 ms</button>
+                    <button type="button" data-window="400" aria-pressed="false">400 ms</button>
+                  </div>
+                </div>
+                <svg class="tone-profile" role="img" aria-label="Window weight by time offset"></svg>
+              </div>
+              <p data-warning role="alert" hidden></p>
+              <p class="tone-status" data-status aria-live="polite"></p>
+            </div>
+            <p class="tone-question">Compare the Hann window at 100 ms with the Gaussian at 50 ms. Their widths at half height are nearly equal. Which faint bands disappear? How precisely can you tell when the pitch changes?</p>
+          </details>
+        </div>
         <dl>
-          <dt>What are the shortest <i>t</i>-design curves?</dt>
-          <dd>Seek short closed curves whose arc-length averages match spherical averages for all polynomials of degree at most <i>t</i>. Begin with <i>t</i> = 3, then investigate how the shortest attainable length changes at higher degrees.</dd>
-          <dt>Error bounds for finite-precision approximations of continuous models</dt>
-          <dd>Choose your favourite model in time-frequency analysis or beyond. Precisely estimate how computations from discrete finite data under finite precision approximate the underlying continuous model.</dd>
-          <dt>Vibe coding live spectrograms (no coding experience needed)</dt>
-          <dd>Build a live spectrogram with an AI coding assistant. Use Fourier analysis to predict when two tones will merge on screen, then test your prediction.</dd>
           <dt>Lean case studies</dt>
           <dd aria-details="lean-example">Choose a textbook theorem or short research paper and formalize its proof in Lean. Compare AI-assisted formalizations with versions written by hand. Trace the key steps of each original argument through both versions and identify where either takes a different route. Verify the formal proofs with independent proof checkers.</dd>
         </dl>

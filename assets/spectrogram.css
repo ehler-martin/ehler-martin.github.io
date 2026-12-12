@@ -1,0 +1,126 @@
+/* Keep the topics in two columns and give the examples room below both. */
+@media (min-width: 741px) {
+  @supports (grid-template-rows: subgrid) {
+    .thesis-groups {
+      grid-template-areas: "math education" "experiment experiment" "cases cases" "lean lean";
+    }
+    .thesis-mathematics {
+      display: grid;
+      grid-area: 1 / 1 / 4 / -1;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+    }
+    .thesis-mathematics > div:first-child { grid-area: 1 / 1; }
+    .spectrogram-examples { grid-area: 2 / 1 / 3 / -1; }
+    .thesis-mathematics > dl { grid-area: 3 / 1; }
+  }
+}
+
+.thesis-mathematics { min-width: 0; }
+.spectrogram-examples {
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 70rem;
+  margin: .75rem 0 .25rem;
+  color: var(--muted);
+}
+.spectrogram-examples summary {
+  width: fit-content;
+  color: var(--accent);
+  font-weight: 550;
+  cursor: pointer;
+}
+.spectrogram-examples details + details { margin-top: .35rem; }
+.spectrogram-examples details[open] { padding-bottom: .8rem; }
+.spectrogram-examples details[open] > summary { margin-bottom: .55rem; }
+.spectrogram-examples details > p { max-width: 82ch; }
+.spectrogram-examples math { color: var(--ink); }
+.spectrogram-examples math[display="block"] {
+  font-size: clamp(1rem, 3.9cqi, 1.25rem);
+  margin: 1rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .2rem 0;
+}
+.window-formulas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem 2rem;
+  margin: 1.25rem 0;
+}
+.window-formulas h3 { font-size: 1.25rem; color: var(--ink); }
+.window-formulas math[display="block"] { min-height: 4.65rem; margin: .4rem 0; }
+.window-formulas mtd { text-align: left; padding: .12em .25em; }
+.tone-question { margin-top: 1rem; }
+
+#tone-windows {
+  max-width: 62rem;
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.tone-toolbar, .tone-row, .tone-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.tone-toolbar, .tone-settings { justify-content: space-between; gap: .75rem 1.5rem; }
+.tone-toolbar .button { min-height: 44px; padding: .65rem 1rem; }
+.tone-signal, .tone-key, .tone-tip { font-size: .875rem; }
+.tone-ramp { width: 5rem; height: .6rem; }
+.tone-stage { position: relative; height: clamp(17rem, 39cqi, 23rem); }
+.tone-stage canvas, .tone-scales { position: absolute; display: block; }
+.tone-scales { inset: 0; width: 100%; height: 100%; }
+.tone-stage [data-chart-hit] { cursor: crosshair; }
+.tone-scales text, .tone-profile text { fill: var(--ink); font-size: .8125rem; }
+.tone-scales [data-gap] { font-weight: 600; }
+.tone-tip {
+  position: absolute;
+  pointer-events: none;
+  padding: .35rem .65rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.tone-options { display: grid; flex: 1 1 27rem; min-width: 0; gap: .7rem; }
+.tone-options .tone-row { gap: .375rem; }
+.tone-options span { min-width: 6.3rem; font-weight: 550; }
+.tone-options button {
+  border: 1px solid #b5baae;
+  background: transparent;
+  border-radius: 3px;
+  font-size: .9375rem;
+  font-weight: 500;
+  padding: .5rem .75rem;
+  min-height: 44px;
+}
+.tone-options button:hover { background: var(--sage); border-color: var(--ink); }
+.tone-options button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.tone-profile { display: block; min-width: 0; width: 100%; flex: 1 1 20rem; height: 148px; }
+.tone-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container (max-width: 29rem) {
+  .tone-options span { width: 100%; }
+  .tone-options button { flex: 1; padding-inline: .2rem; white-space: nowrap; }
+  .tone-signal { flex: 1 1 8rem; }
+  .tone-key { gap: .4rem; }
+  .tone-ramp { width: 4rem; }
+}
+@container (max-width: 22rem) {
+  .window-formulas math[display="block"] { font-size: .9375rem; }
+  .window-formulas mtd { padding-inline: .12em; }
+}
