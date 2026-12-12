@@ -79,6 +79,9 @@
 .tone-stage [data-chart-hit] { cursor: crosshair; }
 .tone-scales text, .tone-profile text { fill: var(--ink); font-size: .8125rem; }
 .tone-scales .axis-symbol { font: italic 1.125rem "Times New Roman", serif; }
+.tone-scales [data-axis="y"] .axis-symbol {
+  font: normal 1.25rem "Cambria Math", "STIX Two Math", "Latin Modern Math", "DejaVu Serif", serif;
+}
 .tone-scales [data-gap] { font-weight: 600; }
 .tone-tip {
   position: absolute;

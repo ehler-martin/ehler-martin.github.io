@@ -182,7 +182,8 @@
       const W=stage.clientWidth,H=stage.clientHeight;
       if(!W||!H) return;
       clearPick();
-      const x=68,y=30,w=W-x-12,h=H-y-50;
+      // Leave space for the frequency label to read left to right beside the ticks.
+      const x=84,y=30,w=W-x-12,h=H-y-50;
       box={x,y,w,h};
       Object.assign(canvas.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
       axes.setAttribute('viewBox','0 0 '+W+' '+H);
@@ -206,13 +207,13 @@
         text(xx,y+h+14,i);
         svg('line',{x1:xx,x2:xx,y1:y+h,y2:y+h+4,stroke:'var(--ink)'});
       }
-      const axisTitle = (axis, symbol, unit, px, py, attrs={}) => {
-        const title = text(px, py, undefined, {class:'axis-title', 'data-axis':axis, ...attrs});
+      const axisTitle = (axis, symbol, unit, px, py) => {
+        const title = text(px, py, undefined, {class:'axis-title', 'data-axis':axis});
         svg('tspan', {class:'axis-symbol'}, symbol, title);
         svg('tspan', {}, ' (' + unit + ')', title);
       };
-      axisTitle('x', 'x', 's', x+w/2, H-11);
-      axisTitle('y', 'ξ', 'Hz', 0, 0, {transform:'translate(14 '+(y+h/2)+') rotate(-90)'});
+      axisTitle('x', 'x', 'sec', x+w/2, H-11);
+      axisTitle('y', 'ξ', 'Hz', 24, y+h/2);
       focus=svg('rect',{x,y,width:w/duration,height:h,fill:light,'fill-opacity':.09,visibility:'hidden'});
       head=svg('line',{x1:x,x2:x,y1:y,y2:y+h,stroke:light,'stroke-width':2,visibility:'hidden'});
       sampler=svg('rect',{x,y,width:w,height:h,fill:'transparent','data-chart-hit':''});
