@@ -54,23 +54,21 @@
             <details class="lean-example" id="lean-example">
               <summary>Orthogonality of eigenvectors in Lean</summary>
               <p>Let <i>A</i> be a real symmetric matrix. Eigenvectors <i>x</i> and <i>y</i> with distinct eigenvalues <i>a</i> and <i>b</i> are orthogonal.</p>
-              <p class="lean-notation">The inner product is written ⟨<i>x</i>, <i>y</i>⟩. In Lean, <code>A *ᵥ x</code> means <i>Ax</i> and <code>a • x</code> means <i>ax</i>.</p>
+              <p class="lean-notation">In Lean, <code>x ⬝ᵥ y</code> denotes the inner product ⟨<i>x</i>, <i>y</i>⟩, <code>A *ᵥ x</code> means <i>Ax</i> and <code>a • x</code> means <i>ax</i>.</p>
               <details class="lean-setup">
-                <summary>Imports and notation</summary>
+                <summary>Lean imports</summary>
                 <pre><code id="lean-imports">import Mathlib
-open Matrix
-
-local notation "⟨" x ", " y "⟩" =&gt; dotProduct x y</code></pre>
+open Matrix</code></pre>
               </details>
               <label class="lean-label" for="lean-theorem">Theorem in Lean</label>
               <textarea id="lean-theorem" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">theorem eigen_ortho {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℝ)
     (x y : Fin n → ℝ) (a b : ℝ)
-    (hA : Aᵀ = A)
-    (hx : A *ᵥ x = a • x)
-    (hy : A *ᵥ y = b • y)
-    (hab : a ≠ b) :
-    ⟨x, y⟩ = 0</textarea>
+    (HA  : Aᵀ = A)
+    (Hx  : A *ᵥ x = a • x)
+    (Hy  : A *ᵥ y = b • y)
+    (Hab : a ≠ b) :
+    x ⬝ᵥ y = 0</textarea>
               <p>We prove the contrapositive. Suppose ⟨<i>x</i>, <i>y</i>⟩ ≠ 0. Since <i>A</i> is symmetric,</p>
               <p class="lean-equation"><span><i>a</i>⟨<i>x</i>, <i>y</i>⟩ = ⟨<i>Ax</i>, <i>y</i>⟩</span> <span>= ⟨<i>x</i>, <i>Ay</i>⟩ = <i>b</i>⟨<i>x</i>, <i>y</i>⟩.</span></p>
               <p>Cancelling ⟨<i>x</i>, <i>y</i>⟩ gives <i>a</i> = <i>b</i>.</p>
@@ -79,23 +77,23 @@ local notation "⟨" x ", " y "⟩" =&gt; dotProduct x y</code></pre>
                 <span class="lean-verified" hidden>Verified in Lean 4</span>
               </div>
               <textarea id="lean-proof" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">by
-  contrapose! hab with hxy
+  contrapose! Hab with Hxy
 
-  have symmetry : ⟨A *ᵥ x, y⟩ = ⟨x, A *ᵥ y⟩ := by
-    rw [dotProduct_mulVec, ← mulVec_transpose, hA]
+  have symmetry : (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y) := by
+    rw [dotProduct_mulVec, ← mulVec_transpose, HA]
 
   have equality := calc
-    a * ⟨x, y⟩ = ⟨A *ᵥ x, y⟩ := by simp [hx]
-    _          = ⟨x, A *ᵥ y⟩ := symmetry
-    _          = b * ⟨x, y⟩ := by simp [hy]
+    a * (x ⬝ᵥ y) = (A *ᵥ x) ⬝ᵥ y := by simp [Hx]
+    _            = x ⬝ᵥ (A *ᵥ y) := symmetry
+    _            = b * (x ⬝ᵥ y) := by simp [Hy]
 
-  exact mul_right_cancel₀ hxy equality</textarea>
-              <p class="lean-challenge">Try removing <code>, hA</code> from the <code>rw</code> line. Which equality is left to prove?</p>
+  exact mul_right_cancel₀ Hxy equality</textarea>
+              <p class="lean-challenge">Try removing <code>, HA</code> from the <code>rw</code> line. Which equality is left to prove?</p>
               <div class="lean-actions" hidden>
                 <a class="button" target="_blank" rel="noopener noreferrer" aria-label="Check in Lean Playground (opens in a new tab)">Check in Lean</a>
                 <button type="button" disabled>Reset example</button>
               </div>
-              <noscript><p>In the <a href="https://live.lean-lang.org/">Lean Playground</a>, start with the imports and notation above. Join the theorem and proof with <code> := </code>.</p></noscript>
+              <noscript><p>In the <a href="https://live.lean-lang.org/">Lean Playground</a>, start with the imports above. Join the theorem and proof with <code> := </code>.</p></noscript>
             </details>
           </dd>
         </dl>
