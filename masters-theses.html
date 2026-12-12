@@ -9,8 +9,10 @@
   <link rel="icon" type="image/png" href="assets/mark.png">
   <link rel="stylesheet" href="assets/site.css?v=wide-lean">
   <link rel="stylesheet" href="assets/spectrogram.css?v=stft-nested">
+  <link rel="stylesheet" href="assets/school-search.css">
   <script defer src="assets/lean-example.js?v=eigen-cancellation"></script>
   <script defer src="assets/spectrogram.js?v=stft-nested"></script>
+  <script defer src="assets/school-search.js"></script>
 </head>
 <body class="thesis-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -179,9 +181,86 @@ open Matrix</code></pre>
         <dl>
           <dt>How much can AI agents help teachers grade mathematics?</dt>
           <dd>Design a workflow in which AI agents propose and justify marks for pupils’ solutions. A teacher must review each proposal and approve the final mark. An optional study could compare marking time with and without AI and identify which suggestions teachers revise.</dd>
-          <dt>How do keywords and links shape Google Search results? (no coding experience needed)</dt>
-          <dd>Use vibe coding with an AI assistant to build a classroom search engine that combines keyword matching with PageRank. Can pupils predict which results move up when they change a keyword or add a link?</dd>
+          <dt id="classroom-search">How do keywords and links shape Google Search results? (no coding experience needed)</dt>
+          <dd aria-details="search-example">Use vibe coding with an AI assistant to build a classroom search engine that combines keyword matching with PageRank. Can pupils predict which results move up when they change a keyword or add a link?</dd>
         </dl>
+        <details id="search-example">
+          <summary>Which page comes first?</summary>
+          <p>Search four pages on a school website. Can a single new link change the top result even if the words on every page stay the same?</p>
+          <details id="search-math">
+            <summary>The mathematics behind the search results</summary>
+            <p><strong>PageRank.</strong> Imagine a reader who follows a random outgoing link with probability <i>α</i> = 0.85 and otherwise jumps to any of the four pages with equal probability. The PageRank <i>x</i><sub>j</sub> of page <i>j</i> is the fraction of time the reader spends there in the long run.</p>
+            <p>Row <i>i</i> of <i>S</i> gives the probabilities of following the links from page <i>i</i>. For example, Club guide has three outgoing links, so its row has three entries equal to 1/3 and one zero. Every entry of <i>R</i> is 1/4. The transition matrix is</p>
+            <math display="block" aria-label="G equals alpha times S plus the product of one minus alpha and R.">
+              <mi>G</mi><mo>=</mo><mi>α</mi><mi>S</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mi>R</mi><mo>.</mo>
+            </math>
+            <p>Start with equal shares and repeatedly multiply by <i>G</i><sup>⊤</sup>. The shares converge to the PageRank vector <i>x</i>, which satisfies</p>
+            <math display="block" aria-label="G transpose times x equals x, and the four entries of x sum to one.">
+              <msup><mi>G</mi><mo>⊤</mo></msup><mi>x</mi><mo>=</mo><mi>x</mi><mo>,</mo><mspace width="1em"></mspace>
+              <munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mn>4</mn></munderover><msub><mi>x</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>.</mo>
+            </math>
+            <p><strong>Search score.</strong> In this classroom model, we count whole-word matches in each title and description, ignoring capitalisation. We multiply that count by the page’s PageRank and show only pages with a match. Changing the search words leaves PageRank unchanged.</p>
+          </details>
+          <section id="school-search-lab" aria-labelledby="search-explore" hidden>
+            <h3 id="search-explore">Examples to explore</h3>
+            <div class="ss-tools">
+              <label class="ss-input">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6"></circle><path d="M12.5 12.5 18 18"></path>
+                </svg>
+                <input type="search" value="chess" aria-label="Search the four school pages" placeholder="Search the school website" autocomplete="off" spellcheck="false" maxlength="60">
+              </label>
+              <button type="button" data-query="chess" aria-pressed="true">chess</button>
+              <button type="button" data-query="theater" aria-pressed="false">theater</button>
+              <button type="button" data-query="club" aria-pressed="false">club</button>
+            </div>
+            <p class="ss-prompt"></p>
+            <div class="ss-layout">
+              <section>
+                <div class="ss-heading"><h4>School website</h4><span>PageRank</span></div>
+                <div class="ss-map">
+                  <svg role="img" aria-label="Club guide exchanges links with each of the other three pages." viewBox="0 0 300 240" preserveAspectRatio="none">
+                    <defs>
+                      <marker id="ss-two" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse" viewBox="0 0 6 6">
+                        <path d="M0 0 L6 3 L0 6 Z" fill="var(--ss-link)"></path>
+                      </marker>
+                      <marker id="ss-new" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 6 6">
+                        <path d="M0 0 L6 3 L0 6 Z" fill="var(--accent)"></path>
+                      </marker>
+                    </defs>
+                    <g stroke="var(--ss-link)" stroke-width="1.5" fill="none" marker-start="url(#ss-two)" marker-end="url(#ss-two)">
+                      <path d="M150 62 V88"></path>
+                      <path d="M108 152 L75 178"></path>
+                      <path d="M192 152 L225 178"></path>
+                    </g>
+                    <g stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ss-new)">
+                      <path id="ss-to-chess" d="M79 30 Q22 30 22 80 V178" visibility="hidden"></path>
+                      <path id="ss-to-theater" d="M221 30 Q278 30 278 80 V178" visibility="hidden"></path>
+                    </g>
+                  </svg>
+                  <div class="ss-node ss-news"><strong>School news</strong><span></span></div>
+                  <div class="ss-node ss-guide"><strong>Club guide</strong><span></span></div>
+                  <div class="ss-node ss-chess"><strong>Chess club</strong><span></span></div>
+                  <div class="ss-node ss-theater"><strong>Theater club</strong><span></span></div>
+                </div>
+                <div class="ss-extra" role="group" aria-labelledby="ss-from-news">
+                  <strong id="ss-from-news">Add links from School news</strong>
+                  <div class="ss-links">
+                    <label><input type="checkbox" data-link="2" aria-controls="ss-to-chess">Chess club</label>
+                    <label><input type="checkbox" data-link="3" aria-controls="ss-to-theater">Theater club</label>
+                  </div>
+                </div>
+              </section>
+              <section>
+                <div class="ss-heading"><h4>Search results</h4><span>Score</span></div>
+                <ol class="ss-list" aria-label="Pages ranked by search score"></ol>
+                <p class="ss-empty" hidden></p>
+              </section>
+            </div>
+            <div class="ss-sr" role="status" aria-atomic="true"></div>
+          </section>
+          <noscript><p>Enable JavaScript to try the school search engine.</p></noscript>
+        </details>
       </section>
     </div>
     <p class="thesis-invitation" id="thesis-enquiries">If a topic interests you, feel free to stop by my office, even outside office hours. You can also email me.</p>

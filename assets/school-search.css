@@ -1,0 +1,162 @@
+/* Keep the examples under their respective topics when both columns are in use. */
+@media (min-width: 741px) {
+  .thesis-groups:has(#search-example[open]) {
+    grid-template-areas: "math education" "lean education";
+    grid-template-rows: auto 1fr;
+  }
+  .thesis-groups:has(#search-example[open]) .thesis-mathematics {
+    grid-area: math;
+    display: block;
+  }
+  .thesis-groups:has(#search-example[open]):has(#lean-example[open]) {
+    grid-template-areas: "math education" "lean lean";
+    grid-template-rows: auto auto;
+  }
+}
+
+.thesis-education { min-width: 0; }
+#search-example {
+  container-type: inline-size;
+  color: var(--muted);
+  margin: .75rem 0 .25rem;
+}
+#search-example summary {
+  width: fit-content;
+  font-weight: 550;
+  color: var(--accent);
+  cursor: pointer;
+}
+#search-example[open] > summary, #search-math[open] > summary { margin-bottom: .55rem; }
+#search-math { margin-top: .55rem; }
+#search-math > summary { font-size: .9375rem; }
+#search-math p + p { margin-top: .55rem; }
+#search-math strong { color: var(--ink); font-weight: 550; }
+#search-math math {
+  color: var(--ink);
+  font-size: clamp(1rem, 3.9cqi, 1.25rem);
+  margin: .8rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#school-search-lab {
+  --ss-link: #78847c;
+  --ss-green: #365a49;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.45;
+  margin-top: 1.15rem;
+}
+#search-explore { font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: .65rem; }
+.ss-tools { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ss-input {
+  display: flex;
+  flex: 1 1 10rem;
+  align-items: center;
+  min-width: 0;
+  gap: .5rem;
+  background: white;
+  padding: 0 .7rem;
+  border: 1px solid var(--ss-link);
+  border-radius: 4px;
+}
+.ss-input svg { color: var(--muted); flex: none; }
+.ss-input input {
+  min-width: 0;
+  width: 100%;
+  font-size: 1rem;
+  min-height: 2.625rem;
+  border: 0;
+  background: transparent;
+}
+.ss-input:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-input input:focus { outline: none; }
+.ss-tools button {
+  min-height: 2.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  padding: .5rem .85rem;
+  font-weight: 500;
+  background: white;
+}
+.ss-tools button:hover { border-color: var(--ink); }
+.ss-tools button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.ss-prompt { color: var(--muted); margin: .7rem 0 1.1rem; }
+.ss-layout {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+  gap: clamp(1rem, 3.8cqi, 1.9rem);
+}
+.ss-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .4rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .5rem;
+}
+.ss-heading h4 { margin: 0; font: 440 1.15rem/1.1 var(--serif); letter-spacing: -.02em; }
+.ss-heading span, .ss-calc { font-size: .8125rem; color: var(--muted); }
+
+/* The node heights match the quarters of the SVG's view box at every width. */
+.ss-map { position: relative; height: 15rem; max-width: 23rem; margin: .8rem auto; }
+.ss-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ss-node {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  width: 46%;
+  height: 25%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+}
+.ss-node strong { font-weight: 550; letter-spacing: -.02em; font-size: .875rem; }
+.ss-node span { font-size: .8125rem; color: var(--ss-green); }
+.ss-node[data-extra="true"] { border-color: var(--accent); }
+.ss-node[data-extra="true"] span { color: var(--accent); }
+.ss-news { top: 0; left: 27%; }
+.ss-guide { top: 37.5%; left: 27%; }
+.ss-chess { bottom: 0; left: 0; }
+.ss-theater { bottom: 0; right: 0; }
+.ss-extra { border-top: 1px solid var(--line); padding-top: .65rem; }
+.ss-extra strong { font-weight: 550; }
+.ss-links { display: flex; gap: 0 .7rem; flex-wrap: wrap; }
+.ss-links label { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; }
+.ss-links input { margin: 0; cursor: pointer; accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+
+.ss-list { list-style: none; padding: 0; margin: 0; }
+.ss-result {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: .4rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.ss-rank { font-weight: 550; color: var(--muted); }
+.ss-result-head { display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; }
+.ss-title { font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
+.ss-total { font-size: .9375rem; color: var(--ss-green); font-weight: 550; }
+.ss-result-copy { margin: .2rem 0 .4rem; }
+.ss-result mark { background: #f8e2c6; color: var(--ink); border-radius: 2px; }
+.ss-track { height: 4px; background: var(--sage); margin-top: .4rem; border-radius: 4px; overflow: hidden; }
+.ss-fill { height: 100%; background: var(--ss-green); border-radius: 4px; transition: width 330ms ease; }
+.ss-empty { margin: 1rem 0; color: var(--muted); }
+.ss-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@container (max-width: 32rem) {
+  .ss-layout { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .ss-links { gap: 0 1.25rem; }
+}
+@container (max-width: 26rem) {
+  .ss-input { flex-basis: 100%; }
+  .ss-tools button { flex: 1; padding-inline: .35rem; }
+  .ss-links { gap: 0 .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-fill { transition: none; }
+}
