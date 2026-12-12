@@ -4,8 +4,10 @@
   const math = document.getElementById('spectrogram-math');
 
   function reveal() {
-    if (location.hash === '#spectrogram-math') math.open = true;
-    if (location.hash === '#spectrogram-example') panel.open = true;
+    if (location.hash === '#spectrogram-example' || location.hash === '#spectrogram-math') {
+      panel.open = true;
+      math.open = location.hash === '#spectrogram-math';
+    }
   }
   window.addEventListener('hashchange', reveal);
   reveal();
