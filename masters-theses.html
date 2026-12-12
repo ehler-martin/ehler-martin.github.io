@@ -54,13 +54,13 @@
             <details class="lean-example" id="lean-example">
               <summary>Orthogonality of eigenvectors in Lean</summary>
               <p>Let <i>A</i> be a real symmetric matrix. Eigenvectors <i>x</i> and <i>y</i> with distinct eigenvalues <i>a</i> and <i>b</i> are orthogonal.</p>
-              <p class="lean-notation">Here <code>A *ᵥ x</code> means <i>Ax</i>, <code>a • x</code> means <i>ax</i> and <code>⟪x, y⟫</code> denotes the dot product.</p>
+              <p class="lean-notation">The inner product is written ⟨<i>x</i>, <i>y</i>⟩. In Lean, <code>A *ᵥ x</code> means <i>Ax</i> and <code>a • x</code> means <i>ax</i>.</p>
               <details class="lean-setup">
                 <summary>Imports and notation</summary>
                 <pre><code id="lean-imports">import Mathlib
 open Matrix
 
-local notation "⟪" x ", " y "⟫" =&gt; dotProduct x y</code></pre>
+local notation "⟨" x ", " y "⟩" =&gt; dotProduct x y</code></pre>
               </details>
               <label class="lean-label" for="lean-theorem">Theorem in Lean</label>
               <textarea id="lean-theorem" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">theorem eigen_ortho {n : ℕ}
@@ -70,23 +70,23 @@ local notation "⟪" x ", " y "⟫" =&gt; dotProduct x y</code></pre>
     (hx : A *ᵥ x = a • x)
     (hy : A *ᵥ y = b • y)
     (hab : a ≠ b) :
-    ⟪x, y⟫ = 0</textarea>
-              <p class="lean-equation"><span><i>a</i>⟪<i>x</i>, <i>y</i>⟫ = ⟪<i>Ax</i>, <i>y</i>⟫</span> <span>= ⟪<i>x</i>, <i>Ay</i>⟫ = <i>b</i>⟪<i>x</i>, <i>y</i>⟫.</span></p>
-              <p>If ⟪<i>x</i>, <i>y</i>⟫ were nonzero, cancelling it would give <i>a</i> = <i>b</i>, a contradiction.</p>
+    ⟨x, y⟩ = 0</textarea>
+              <p class="lean-equation"><span><i>a</i>⟨<i>x</i>, <i>y</i>⟩ = ⟨<i>Ax</i>, <i>y</i>⟩</span> <span>= ⟨<i>x</i>, <i>Ay</i>⟩ = <i>b</i>⟨<i>x</i>, <i>y</i>⟩.</span></p>
+              <p>If ⟨<i>x</i>, <i>y</i>⟩ were nonzero, cancelling it would give <i>a</i> = <i>b</i>, a contradiction.</p>
               <div class="lean-label">
                 <label for="lean-proof">Proof in Lean</label>
                 <span class="lean-verified" hidden>Verified in Lean 4</span>
               </div>
               <textarea id="lean-proof" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">by
-  by_contra hxy  -- Suppose ⟪x, y⟫ ≠ 0.
+  by_contra hxy  -- Suppose ⟨x, y⟩ ≠ 0.
 
-  have symmetry : ⟪A *ᵥ x, y⟫ = ⟪x, A *ᵥ y⟫ := by
+  have symmetry : ⟨A *ᵥ x, y⟩ = ⟨x, A *ᵥ y⟩ := by
     rw [dotProduct_mulVec, ← mulVec_transpose, hA]
 
   have equality := calc
-    a * ⟪x, y⟫ = ⟪A *ᵥ x, y⟫ := by simp [hx]
-    _          = ⟪x, A *ᵥ y⟫ := symmetry
-    _          = b * ⟪x, y⟫ := by simp [hy]
+    a * ⟨x, y⟩ = ⟨A *ᵥ x, y⟩ := by simp [hx]
+    _          = ⟨x, A *ᵥ y⟩ := symmetry
+    _          = b * ⟨x, y⟩ := by simp [hy]
 
   have : a = b := mul_right_cancel₀ hxy equality
   exact hab this</textarea>
