@@ -77,7 +77,7 @@ open Matrix</code></pre>
                 <span class="lean-verified" hidden>Verified in Lean 4</span>
               </div>
               <textarea id="lean-proof" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">by
-  contrapose! Hab with Hxy  -- Hxy : x ⬝ᵥ y ≠ 0
+  contrapose! Hab with HabNot  -- HabNot : x ⬝ᵥ y ≠ 0
 
   have symmetry : (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y) := by
     rw [dotProduct_mulVec, ← mulVec_transpose, HA]
@@ -88,7 +88,7 @@ open Matrix</code></pre>
     _            = b * (x ⬝ᵥ y) := by simp [Hy]
 
   show a = b
-  exact mul_right_cancel₀ Hxy equality</textarea>
+  exact mul_right_cancel₀ HabNot equality</textarea>
               <div class="lean-actions" hidden>
                 <a class="button" target="_blank" rel="noopener noreferrer" aria-label="Check in Lean Playground (opens in a new tab)">Check in Lean</a>
               </div>
