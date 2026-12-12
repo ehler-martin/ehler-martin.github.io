@@ -72,11 +72,13 @@
 .tone-toolbar .button { min-height: 44px; padding: .65rem 1rem; }
 .tone-signal, .tone-key, .tone-tip { font-size: .875rem; }
 .tone-ramp { width: 5rem; height: .6rem; }
+.tone-definition { margin-top: .25rem; }
 .tone-stage { position: relative; height: clamp(17rem, 39cqi, 23rem); }
 .tone-stage canvas, .tone-scales { position: absolute; display: block; }
 .tone-scales { inset: 0; width: 100%; height: 100%; }
 .tone-stage [data-chart-hit] { cursor: crosshair; }
 .tone-scales text, .tone-profile text { fill: var(--ink); font-size: .8125rem; }
+.tone-scales .axis-symbol { font: italic 1.125rem "Times New Roman", serif; }
 .tone-scales [data-gap] { font-weight: 600; }
 .tone-tip {
   position: absolute;

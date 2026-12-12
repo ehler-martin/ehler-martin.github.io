@@ -206,8 +206,13 @@
         text(xx,y+h+14,i);
         svg('line',{x1:xx,x2:xx,y1:y+h,y2:y+h+4,stroke:'var(--ink)'});
       }
-      text(x+w/2,H-9,'Time (s)',{class:'axis-title','data-axis':'x'});
-      text(0,0,'Frequency (Hz)',{class:'axis-title','data-axis':'y',transform:'translate(13 '+(y+h/2)+') rotate(-90)'});
+      const axisTitle = (axis, symbol, unit, px, py, attrs={}) => {
+        const title = text(px, py, undefined, {class:'axis-title', 'data-axis':axis, ...attrs});
+        svg('tspan', {class:'axis-symbol'}, symbol, title);
+        svg('tspan', {}, ' (' + unit + ')', title);
+      };
+      axisTitle('x', 'x', 's', x+w/2, H-11);
+      axisTitle('y', 'ξ', 'Hz', 0, 0, {transform:'translate(14 '+(y+h/2)+') rotate(-90)'});
       focus=svg('rect',{x,y,width:w/duration,height:h,fill:light,'fill-opacity':.09,visibility:'hidden'});
       head=svg('line',{x1:x,x2:x,y1:y,y2:y+h,stroke:light,'stroke-width':2,visibility:'hidden'});
       sampler=svg('rect',{x,y,width:w,height:h,fill:'transparent','data-chart-hit':''});
@@ -240,7 +245,7 @@
       drawWindow();
       const label=shape+' window at scale '+ms+' ms. Frequency gaps halve every second from 80 to 5 Hz.';
       status.textContent=label;
-      axes.setAttribute('aria-label','Spectrogram. '+label+' The lower tone stays at 440 Hz and the upper tone descends in steps.');
+      axes.setAttribute('aria-label','Spectrogram. Horizontal axis: time x in seconds. Vertical axis: frequency ξ in hertz. '+label+' The lower tone stays at 440 Hz and the upper tone descends in steps.');
     }
     for(const b of windows)b.addEventListener('click',()=>{clearPick();ms=Number(b.dataset.window);updateView();});
     for(const b of shapes)b.addEventListener('click',()=>{clearPick();shape=b.dataset.shape;updateView();});
