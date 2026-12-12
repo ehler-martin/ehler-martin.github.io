@@ -61,12 +61,12 @@
 open Matrix</code></pre>
               </details>
               <label class="lean-label" for="lean-theorem">Theorem in Lean</label>
-              <textarea id="lean-theorem" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">theorem eigen_ortho {n : ℕ}
+              <textarea id="lean-theorem" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">theorem eigen_ortho {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℝ)
     (x y : Fin n → ℝ) (a b : ℝ)
-    (HA  : Aᵀ = A)
-    (Hx  : A *ᵥ x = a • x)
-    (Hy  : A *ᵥ y = b • y)
+    (HA  : Aᵀ = A)   -- Hypothesis: A symmetric
+    (Hx  : A *ᵥ x = a • x)  -- Hypothesis: eigenvalue a with eigenvector x
+    (Hy  : A *ᵥ y = b • y) -- Hypothesis: eigenvalue b with eigenvector y
     (Hab : a ≠ b) :
     x ⬝ᵥ y = 0</textarea>
               <p>We prove the contrapositive. Suppose ⟨<i>x</i>, <i>y</i>⟩ ≠ 0. Since <i>A</i> is symmetric,</p>
@@ -84,8 +84,8 @@ open Matrix</code></pre>
 
   have equality := calc
     a * (x ⬝ᵥ y) = (A *ᵥ x) ⬝ᵥ y := by simp [Hx]
-    _            = x ⬝ᵥ (A *ᵥ y) := symmetry
-    _            = b * (x ⬝ᵥ y) := by simp [Hy]
+    (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y) := symmetry
+    x ⬝ᵥ (A *ᵥ y) = b * (x ⬝ᵥ y) := by simp [Hy]
 
   show a = b
   exact mul_right_cancel₀ Hxy equality</textarea>
