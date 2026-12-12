@@ -132,7 +132,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .thesis-page{--page-title-size:clamp(1.875rem,2.5vw,2.375rem);display:flex;flex-direction:column;min-height:100vh}
 .thesis-page main{flex:1;padding-bottom:clamp(32px,4vw,60px)}
 .thesis-page .page-intro p{max-width:none}
-.thesis-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,3vw,48px)}
+.thesis-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"math education" "lean lean";column-gap:clamp(24px,3vw,48px)}
+.thesis-mathematics{grid-area:math}
+.thesis-education{grid-area:education}
 .thesis-groups h2{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.035em}
 .thesis-groups dl{margin:8px 0 0}
 .thesis-groups dt{border-top:1px solid var(--line);padding-top:10px;font:470 clamp(17px,1.3vw,20px)/1.2 var(--serif)}
@@ -140,7 +142,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .thesis-groups dd:last-child{margin-bottom:0}
 .lean-setup pre{margin:.4rem 0 0;padding:.75rem 1rem;border-radius:3px;background:var(--sage);color:var(--ink);font:.875rem/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .lean-setup pre code{font:inherit}
-.lean-example{margin-top:.75rem}
+.lean-example{grid-area:lean;min-width:0;width:100%;max-width:70rem;margin-top:.75rem;color:var(--muted)}
+.lean-example>p:not(.lean-equation){max-width:82ch}
+.lean-example textarea+p{margin-top:1rem}
 .lean-example summary{width:fit-content;color:var(--accent);font-weight:550;cursor:pointer}
 .lean-example[open]>summary{margin-bottom:.55rem}
 .lean-notation{margin-top:.45rem;font-size:.9375rem}
@@ -151,7 +155,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
 .lean-verified::before{content:"✓";margin-right:.3rem}
 .lean-equation{margin:1rem 0 .2rem;color:var(--ink);font:1.25rem/1.4 var(--serif);text-align:center}
 .lean-equation span{display:inline-block}
-.lean-example textarea{display:block;width:100%;padding:.75rem .875rem;border:1px solid #cdd4c6;border-radius:3px;resize:vertical;field-sizing:content;overflow-wrap:anywhere;background:var(--sage);color:var(--ink);font:.875rem/1.5 var(--mono)}
+.lean-example textarea{display:block;width:100%;padding:.75rem .875rem;border:1px solid #cdd4c6;border-radius:3px;resize:vertical;field-sizing:content;white-space:pre;overflow-x:auto;background:var(--sage);color:var(--ink);font:.875rem/1.5 var(--mono)}
 .lean-actions{margin-top:.8rem}
 .lean-actions .button{padding:.65rem 1rem}
 .completed-theses{margin-top:2.5rem;max-width:70rem;color:var(--muted)}
@@ -185,7 +189,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:440;line-height:1.08}
   .wrap{width:calc(100% - 40px)}.masthead-inner{min-height:66px}.main-nav{gap:0 16px}.main-nav a{font-size:13px}.main-nav .contact-nav{padding-left:0;border:0;gap:0}.contact-nav .link-arrow{display:none}
   .home-hero{grid-template-columns:1fr;gap:28px;padding-block:36px}.hero-copy .kicker{margin-bottom:23px}.hero-copy h1{font-size:clamp(2.3125rem,13.1vw,4.25rem)}.role{margin-top:8px}.intro{margin-top:14px;max-width:55ch}
   .hero-portrait{width:clamp(196px,42vw,256px);max-width:100%}.home-plate{--figure-diameter:clamp(226px,45vw,300px);max-width:100%;width:100%}.plate-caption{padding:12px 15px}
-  .recent-groups,.thesis-groups{grid-template-columns:1fr}.focus-list{margin:15px 0}
+  .recent-groups{grid-template-columns:1fr}
+  .thesis-groups{grid-template-columns:minmax(0,1fr);grid-template-areas:"math" "lean" "education"}
+  .thesis-education{margin-top:22px}
+  .focus-list{margin:15px 0}
   .contact-block{grid-template-columns:1fr 1fr;row-gap:24px}.contact-identity{grid-column:1/-1}
   .page-intro{align-items:flex-start}.page-intro .button{font-size:13px;padding:12px}
 }
