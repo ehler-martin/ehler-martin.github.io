@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#faf9f5">
   <title>Master’s thesis topics | Martin Ehler</title>
   <link rel="icon" type="image/png" href="assets/mark.png">
-  <link rel="stylesheet" href="assets/site.css?v=eigen-ortho-2">
-  <script defer src="assets/lean-example.js?v=eigen-ortho"></script>
+  <link rel="stylesheet" href="assets/site.css?v=eigen-cancellation">
+  <script defer src="assets/lean-example.js?v=eigen-cancellation"></script>
 </head>
 <body class="thesis-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,8 +76,8 @@ open Matrix</code></pre>
                 <label for="lean-proof">Proof in Lean</label>
                 <span class="lean-verified" hidden>Verified in Lean 4</span>
               </div>
-              <textarea id="lean-proof" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">by
-  contrapose! Hab with Hxy
+              <textarea id="lean-proof" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">by
+  contrapose! Hab with Hxy  -- Hxy : x ⬝ᵥ y ≠ 0
 
   have symmetry : (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y) := by
     rw [dotProduct_mulVec, ← mulVec_transpose, HA]
@@ -87,10 +87,10 @@ open Matrix</code></pre>
     _            = x ⬝ᵥ (A *ᵥ y) := symmetry
     _            = b * (x ⬝ᵥ y) := by simp [Hy]
 
+  show a = b
   exact mul_right_cancel₀ Hxy equality</textarea>
               <div class="lean-actions" hidden>
                 <a class="button" target="_blank" rel="noopener noreferrer" aria-label="Check in Lean Playground (opens in a new tab)">Check in Lean</a>
-                <button type="button" disabled>Reset example</button>
               </div>
               <noscript><p>In the <a href="https://live.lean-lang.org/">Lean Playground</a>, start with the imports above. Join the theorem and proof with <code> := </code>.</p></noscript>
             </details>
