@@ -1,0 +1,129 @@
+/* Vienna blue and copper. Loaded after the page-specific styles. */
+
+:root {
+ --paper:#fcfcfa; --ink:#172e3f; --muted:#4e6170; --accent:#075781; --line:#cbd9df;
+ --title:#103c5b; --link:#075981; --copper:#99411e; --copper-rule:#b74e22; --copper-wash:#f7ede5; --sage:#e9f2f7;
+ --plate:#e9f3f9; --plate-line:#bdd5e2; --plate-text:#2c4d64; --control:#ffffffbf;
+ --outline:#91b0c2; --active:#12577d; --on:#ffffff; --button:#fff6ee; --button-text:#873916; --button-line:#c98460; --range:#b54b1b;
+}
+
+/* Homepage and sampling curves */
+.hero-copy h1,.office-hours h2,.home-secondary h2,.contact-block h2 { color:var(--title) }
+.main-nav a:hover,.main-nav [aria-current=page] { color:var(--link) }
+.main-nav [aria-current=page]:after { background:var(--copper-rule); height:2px }
+.role { color:var(--link) }
+.hero-copy .intro { color:var(--ink) }
+.focus-list a,.profile-note a,.contact-identity a { color:var(--link); text-decoration-color:color-mix(in srgb,var(--link) 45%,transparent) }
+.focus-list li:before { border-color:var(--copper-rule); background-color:var(--copper-rule) }
+.hero-copy .thesis-link { display:block; color:var(--copper); font-weight:550; position:relative; line-height:1.45; text-decoration:none; padding:11px 42px 11px 15px; border-left:3px solid var(--copper-rule); background:var(--copper-wash); margin-top:clamp(24px,3vw,48px) }
+.thesis-link:after { content:"→"; position:absolute; right:15px; top:50%; transform:translateY(-50%); font-size:21px; font-weight:400 }
+.hero-copy .thesis-link:hover,.hero-copy .thesis-link:focus-visible { text-decoration:underline; text-decoration-thickness:1px }
+
+.office-hours p { color:var(--ink) }
+.home-plate,.geometry-status { background:var(--plate); border-color:var(--plate-line); color:var(--plate-text) }
+.figure-title,.figure-caption-text { color:var(--title) }
+.curve-choices,.geometry-tools button,.curve-controls button { background:var(--control); border-color:var(--outline); color:var(--plate-text) }
+.curve-choices button { color:var(--plate-text) }
+.curve-choices button[aria-pressed=true] { background:var(--active); color:var(--on) }
+.curve-choices button:not([aria-pressed=true]):hover,.curve-controls button:hover,.geometry-tools button:hover { border-color:var(--title); color:var(--title); background:color-mix(in srgb,var(--plate-text) 11%,var(--control)) }
+.home-plate[data-at-design=true] .show-design { color:var(--button-text); background:var(--button); border-color:var(--button-line) }
+.plate-caption,.moment-comparison { color:var(--plate-text); border-color:var(--plate-line) }
+.curve-source { color:var(--title); text-decoration-color:var(--outline) }
+
+.parameter-track input { accent-color:var(--range) }
+.parameter-track:after { background:var(--range); border-color:var(--range) }
+.home-plate :focus-visible { outline-color:var(--title) }
+
+.highlight-paper:hover .paper-title,.focus-list a:hover,.profile-note a:hover,.contact-identity a:hover { color:var(--copper); text-decoration:underline; text-decoration-thickness:1px }
+::selection { color:var(--ink); background:var(--copper-wash) }
+
+/* Headings, links and contact details */
+:is(.page-intro h1,.snippets-intro h1,h2,.topic-reading-title,.book-section h3,.snippet h4,.snippet h5) { color:var(--title) }
+:is(.page-intro p,.snippet-group>h4) { color:var(--muted) }
+a:where(:not(.main-nav a,.kicker a,.pub-record a,.highlight-paper,.button,.thesis-link,.report-link,.journey-stages a,.curve-source,.skip-link)) {
+  color:var(--link); text-decoration-color:#8eafc3; text-decoration-thickness:1px;
+}
+a:not(.button,.thesis-link,.skip-link,.journey-stages a):hover { color:var(--copper); text-decoration-color:currentColor }
+.button,.execute { background:var(--active); border-color:var(--active); color:#fff }
+:is(.button,.execute):hover { background:var(--title); border-color:var(--title); color:white }
+.contact-block { position:relative; background:var(--plate); box-shadow:0 0 0 100vmax var(--plate); clip-path:inset(0 -100vmax); border-color:var(--plate-line); align-items:center }
+.contact-block .contact-identity a { color:var(--link); text-decoration-color:#8eafc3 }
+.contact-block .contact-identity a:last-child { font-weight:550; color:var(--copper); text-decoration-color:#d0aa94 }
+.contact-data strong { color:var(--title) }
+.footer-inner { color:var(--plate-text) }
+.site-footer { background:#e2eef5; border-color:var(--plate-line) }
+.highlight-paper .paper-title { color:var(--title) }
+:is(.highlight-paper .date,.highlight-paper .link-arrow,.pub-year>h2,.pub-kind,.pub-external,.completed-theses time,.chapter-number,.book-reference,.journey-place,.snippets-intro .kicker) { color:var(--copper) }
+
+/* Publications */
+.pub-year { border-color:#90b0c2 }
+.pub-record h3 a { color:var(--title) }
+.pub-record h3 a:hover { color:var(--copper) }
+.pub-byline { color:#314957; font-weight:400 }
+.pub-citation strong { font-weight:400 }
+.pub-network-toggle { color:var(--link); background:var(--plate); border-color:#b1ccdb }
+.pub-network-toggle[aria-expanded=true] { background:var(--active); border-color:var(--active); color:#fff }
+.pub-network { background:#edf5fa; border-color:var(--plate-line) }
+.pub-graph-center { background:var(--title); color:white }
+.pub-graph line { stroke:#94b4c7 }
+.pub-graph line.selected { stroke:var(--copper-rule) }
+.pub-graph button { background:#fff; border-color:#acc8da; color:var(--link) }
+.pub-graph button:is(:hover,[aria-pressed=true]) { color:var(--copper); border-color:var(--copper-rule); background:var(--copper-wash) }
+.pub-graph button small { color:var(--copper) }
+.pub-network-aside select { background:#fff; border-color:var(--outline) }
+.pub-reset { color:var(--copper) }
+
+/* Academic journey */
+.journey-map { background:#edf6fb }
+.journey-routes { stroke:#b24c22 }
+.journey-point path,.journey-point circle { stroke:var(--link) }
+.journey-point text { fill:var(--title); stroke:#edf6fb }
+.journey-point[aria-current=location] circle { fill:var(--copper-rule); stroke:var(--paper) }
+.journey-point[aria-current=location] path { stroke:var(--copper-rule) }
+.journey-point:is([aria-current=location],:hover,:focus-visible) text { fill:var(--copper) }
+.journey-stages a { color:var(--link) }
+.journey-stages a:hover { background:#e5f1f8 }
+.journey-stages a[aria-current=location] { background:var(--active); color:white; box-shadow:inset 0 3px #d18053 }
+.journey-stages a:not([aria-current=location]) small { color:var(--copper) }
+.journey-detail { background:#f6fafc }
+
+/* Teaching, research, and interactive examples */
+.evaluation-term h2 { color:var(--title) }
+.evaluation-term h2:before { content:""; display:inline-block; width:15px; height:2px; background:var(--copper-rule); margin-right:8px; vertical-align:.28em }
+.report-link { color:var(--link) }
+.report-label { color:var(--copper) }
+.report-toolbar { background:var(--plate) }
+:is(.research-box,.julia-cell,.lean-example textarea,.lean-setup pre,.ss-node) { color:var(--ink); border-color:var(--plate-line); background:var(--plate) }
+.research-controls button { border-color:var(--outline); color:var(--link); background:white }
+.research-controls input { accent-color:var(--copper-rule) }
+.topic-papers li::marker { color:var(--copper-rule) }
+.chapter-menu>summary,.part-index>summary { color:var(--title) }
+summary::marker { color:var(--copper-rule) }
+.thesis-groups dt { color:var(--title) }
+:is(.lean-example summary,.spectrogram-examples summary,#search-example summary) { color:var(--link) }
+:is(.lean-example summary,.spectrogram-examples summary,#search-example summary):hover { color:var(--copper) }
+:is(.lean-example,.spectrogram-examples,#search-example) details[open]>summary,:is(.lean-example,#search-example)[open]>summary { color:var(--copper) }
+.snippet-source { color:#14374e }
+.snippet-output { color:var(--ink) }
+.cell-result { background:#f8fbfd; border-color:var(--plate-line) }
+.lean-verified { color:#225e56 }
+.restore { color:var(--link) }
+#school-search-lab { --ss-green:#105c85; --ss-link:#6a8da4 }
+.ss-result mark { color:#733117; background:#f8e1cf }
+.ss-node[data-extra=true] { border-color:var(--copper-rule); background:var(--copper-wash) }
+.ss-node[data-extra=true] span { color:var(--copper) }
+.ss-links input { accent-color:var(--copper-rule) }
+:is(.tone-options button,.ss-tools button) { border-color:var(--outline); color:var(--title); background:#fff }
+:is(.tone-options button,.ss-tools button)[aria-pressed=true] { color:white; background:var(--active); border-color:var(--active) }
+.tone-profile { --accent:var(--copper-rule) }
+:is(.tone-signal,.tone-scales [data-gap]) { color:var(--copper) }
+.tone-scales [data-gap] { fill:var(--copper) }
+.tone-tip { background:var(--title); color:#fff }
+#tone-windows { background:var(--plate); padding:clamp(10px,2vw,24px); border:1px solid var(--plate-line); border-radius:4px }
+#search-example .ss-heading h4 { color:var(--title) }
+.snippet-guide .chapter-links .chapter-link { color:var(--link) }
+.research-controls button:hover { background:var(--plate) }
+
+@media print {
+  .contact-block { box-shadow:none; clip-path:none; background:white }
+}

@@ -20,8 +20,8 @@
   // Equation (15) and Example 3.3 in Ehler & Gröchenig. At each design
   // value the normalized arc-length mean of z² equals 1/3.
   const families = {
-    2: {design: 0.7777999002629707, title: "Tennis-ball curve", poster: "sphere.png"},
-    3: {design: 0.7660487581673754, title: "Spherical curve", poster: "sphere-k3.png"}
+    2: {design: 0.7777999002629707, title: "Tennis-ball curve", poster: "sphere.png?v=vienna"},
+    3: {design: 0.7660487581673754, title: "Spherical curve", poster: "sphere-k3.png?v=vienna"}
   };
   const tau = 2 * Math.PI;
   let degree, design, harmonics, stops;
@@ -78,14 +78,14 @@
     const g = globe.getContext("2d");
     g.scale(globe.width / 320, globe.height / 320);
     const light = g.createRadialGradient(109, 93, 2, 152, 155, 157);
-    light.addColorStop(0, "#fafbf4");
-    light.addColorStop(0.72, "#e6ebdf");
-    light.addColorStop(1, "#d1d9c9");
+    light.addColorStop(0, "#ffffff");
+    light.addColorStop(0.72, "#dbeef7");
+    light.addColorStop(1, "#b8d7e9");
     g.beginPath();
     g.arc(160, 160, 146, 0, tau);
     g.fillStyle = light;
     g.fill();
-    g.strokeStyle = "#9aa996";
+    g.strokeStyle = "#638fab";
     g.lineWidth = 0.8;
     g.stroke();
 
@@ -93,10 +93,10 @@
       const points = Array.from({length: 129}, (_, i) => pointAt(i / 128));
       const {front, back} = splitAtHorizon(points);
       g.lineWidth = 0.55;
-      g.strokeStyle = "#cbd2c3";
+      g.strokeStyle = "#bdd3df";
       g.stroke(back);
       g.lineWidth = 0.75;
-      g.strokeStyle = "#a8b4a2";
+      g.strokeStyle = "#7099b3";
       g.stroke(front);
     }
     function spherical(lon, lat) {
@@ -136,12 +136,12 @@
     ctx.clearRect(0, 0, 320, 320);
     ctx.drawImage(globe, 0, 0, 320, 320);
     ctx.lineWidth = 1.65;
-    ctx.strokeStyle = "#a9785e";
+    ctx.strokeStyle = "#c18b72";
     ctx.setLineDash([3, 4]);
     ctx.stroke(back);
     ctx.setLineDash([]);
     ctx.lineWidth = 3.4;
-    ctx.strokeStyle = "#984627";
+    ctx.strokeStyle = "#b44218";
     ctx.stroke(front);
 
     const value = a.toFixed(4);
