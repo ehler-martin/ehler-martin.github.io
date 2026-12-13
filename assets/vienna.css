@@ -46,12 +46,12 @@ a:where(:not(.main-nav a,.kicker a,.pub-record a,.highlight-paper,.button,.thesi
 a:not(.button,.thesis-link,.skip-link,.journey-stages a):hover { color:var(--copper); text-decoration-color:currentColor }
 .button,.execute { background:var(--active); border-color:var(--active); color:#fff }
 :is(.button,.execute):hover { background:var(--title); border-color:var(--title); color:white }
-.contact-block { position:relative; background:var(--plate); box-shadow:0 0 0 100vmax var(--plate); clip-path:inset(0 -100vmax); border-color:var(--plate-line); align-items:center }
+.contact-block { border-color:var(--plate-line) }
 .contact-block .contact-identity a { color:var(--link); text-decoration-color:#8eafc3 }
 .contact-block .contact-identity a:last-child { font-weight:550; color:var(--copper); text-decoration-color:#d0aa94 }
 .contact-data strong { color:var(--title) }
 .footer-inner { color:var(--plate-text) }
-.site-footer { background:#e2eef5; border-color:var(--plate-line) }
+.site-footer { background:transparent; border-color:var(--plate-line) }
 .highlight-paper .paper-title { color:var(--title) }
 :is(.highlight-paper .date,.highlight-paper .link-arrow,.pub-year>h2,.pub-kind,.pub-external,.completed-theses time,.chapter-number,.book-reference,.journey-place,.snippets-intro .kicker) { color:var(--copper) }
 
@@ -123,7 +123,3 @@ summary::marker { color:var(--copper-rule) }
 #search-example .ss-heading h4 { color:var(--title) }
 .snippet-guide .chapter-links .chapter-link { color:var(--link) }
 .research-controls button:hover { background:var(--plate) }
-
-@media print {
-  .contact-block { box-shadow:none; clip-path:none; background:white }
-}
